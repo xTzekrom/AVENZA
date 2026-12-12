@@ -1,0 +1,4334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AVENZA — Everything You Need to Learn, Teach &amp; Grow.</title>
+  <style>
+    :root {
+      --navy: #101B35;
+      --navy-soft: #1B2B52;
+      --primary: #2563EB;
+      --bright-blue: #3B82F6;
+      --cyan: #06B6D4;
+      --white: #FFFFFF;
+      --bg: #F7F9FC;
+      --surface-subtle: #F1F5F9;
+      --text: #182230;
+      --muted: #718096;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --warning: #F59E0B;
+      --warning-bg: #FEF3C7;
+      --danger: #EF4444;
+      --danger-bg: #FEE2E2;
+      --border: #E2E8F0;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(16, 27, 53, 0.06);
+      --shadow-md: 0 8px 24px rgba(16, 27, 53, 0.08);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --touch-min: 44px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: calc(74px + env(safe-area-inset-bottom));
+      -webkit-tap-highlight-color: rgba(37, 99, 235, 0.12);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Demo Banner */
+    .demo-banner {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.78rem;
+      padding: 0.45rem 1rem;
+    }
+
+    .demo-banner-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .demo-badge {
+      background: rgba(6, 182, 212, 0.18);
+      color: #67E8F9;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* Header & Navigation */
+    .app-header {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
+      color: var(--navy);
+      min-height: var(--touch-min);
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .brand-tagline-sub {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 0.4rem 0.25rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .menu-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--touch-min);
+      height: var(--touch-min);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Slide-out Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 27, 53, 0.45);
+      z-index: 50;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      background: var(--white);
+      z-index: 60;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      box-shadow: var(--shadow-md);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 1rem;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: var(--touch-min);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg);
+      border: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .drawer-link:hover {
+      background: var(--surface-subtle);
+      color: var(--primary);
+    }
+
+    /* Bottom Navigation for Mobile Student Workspace */
+    .student-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom));
+      z-index: 38;
+      box-shadow: 0 -4px 16px rgba(16, 27, 53, 0.05);
+    }
+
+    .bottom-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.2rem 0.1rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.64rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      gap: 0.12rem;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    /* Buttons, Pills & Status */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: var(--touch-min);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--bright-blue);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-soft);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: #CBD5E1;
+    }
+
+    .btn-ghost-active {
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(37, 99, 235, 0.09);
+      color: var(--primary);
+    }
+
+    .pill-cyan {
+      background: rgba(6, 182, 212, 0.13);
+      color: #0E7490;
+    }
+
+    .pill-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .pill-warning {
+      background: var(--warning-bg);
+      color: #B45309;
+    }
+
+    .pill-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Layout & Typography */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    section.page-section {
+      padding: 2.25rem 0;
+    }
+
+    section.page-section + section.page-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      margin-top: 0.45rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    /* Landing Styles */
+    .hero-section {
+      padding: 1.75rem 0 2.25rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-top: 0.7rem;
+    }
+
+    .hero-desc {
+      margin-top: 0.85rem;
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.15rem;
+      margin-top: 1.15rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .ecosystem-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ecosystem-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ecosystem-nodes {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.9rem;
+    }
+
+    .eco-node {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem;
+      background: var(--bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .eco-node-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .eco-node-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .eco-metric {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 0.22rem 0.5rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .feature-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 0.45rem;
+    }
+
+    .feature-card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.28rem;
+    }
+
+    .check-list {
+      list-style: none;
+      margin-top: 0.7rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .check-list li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+      margin-right: 0.2rem;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.85rem 1.1rem;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .faq-panel {
+      padding: 0 1.1rem 1rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    .faq-item.open .faq-panel {
+      display: block;
+    }
+
+    .faq-icon {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Student Dashboard Workspace */
+    .student-shell {
+      padding: 1.25rem 0 2rem;
+    }
+
+    .student-topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .student-tab-bar {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: thin;
+    }
+
+    .tab-pill {
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.2rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      min-height: var(--touch-min);
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--text);
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .textarea-control {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    /* Mock Test & Palette */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+    }
+
+    .palette-btn {
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .palette-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .palette-btn.answered {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .palette-btn.review {
+      background: var(--warning-bg);
+      color: #92400E;
+      border-color: var(--warning);
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 46px;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .option-row.selected {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.06);
+      font-weight: 600;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 540px;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.data-table th {
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--bg);
+    }
+
+
+    /* Educator & Institute Workspace (Phase 4) */
+    .educator-shell {
+      padding: 1.25rem 0 2.25rem;
+    }
+
+    .educator-topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .educator-tab-bar {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: thin;
+    }
+
+    .receipt-box {
+      border: 1px dashed var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      font-size: 0.84rem;
+    }
+
+    /* Footer */
+    .app-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 2rem 0 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-heading {
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding-top: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+
+    /* Phase 5: Auth, Role Selection & Onboarding Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 27, 53, 0.55);
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .role-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (min-width: 480px) {
+      .role-choice-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .role-choice-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-height: 64px;
+    }
+
+    .role-choice-btn.selected,
+    .role-choice-btn:hover {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: calc(64px + env(safe-area-inset-bottom));
+      right: 1rem;
+      left: 1rem;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      max-width: 440px;
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border-left: 4px solid var(--cyan);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.95rem;
+      font-size: 0.84rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 430px) {
+      .hero-cta-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .student-bottom-nav {
+        display: none;
+      }
+
+      .brand-tagline-sub {
+        display: inline;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr repeat(3, 1fr);
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .toast-container {
+        bottom: 1rem;
+        left: auto;
+        align-items: flex-end;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .menu-toggle-btn {
+        display: none;
+      }
+
+      .hero-section {
+        padding: 3rem 0 3.25rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 2.25rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Demo Mode Strip -->
+  <div class="demo-banner" role="status">
+    <div class="demo-banner-inner">
+      <span><strong>AVENZA</strong> — Everything You Need to Learn, Teach &amp; Grow.</span>
+      <span class="demo-badge" id="demoModeBadge">DEMO MODE · SAMPLE DATA</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brandLogoBtn" aria-label="AVENZA Home">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="#101B35" />
+          <path d="M15 6.5L22.5 22.5H18.9L17.3 18.8H12.7L11.1 22.5H7.5L15 6.5ZM13.8 16H16.2L15 13.1L13.8 16Z" fill="#06B6D4" />
+          <circle cx="22.5" cy="8" r="2.5" fill="#2563EB" />
+        </svg>
+        <span>AVENZA</span>
+        <span class="brand-tagline-sub">Learn · Teach · Grow</span>
+      </button>
+
+      <nav class="desktop-nav" id="landingDesktopNav" aria-label="Primary Navigation">
+        <a href="#student-platform" class="nav-link">Explore</a>
+        <a href="#online-coaching" class="nav-link">Courses</a>
+        <a href="#ai-learning" class="nav-link">Test Series</a>
+        <a href="#educator-platform" class="nav-link">For Educators</a>
+        <a href="#features" class="nav-link">Features</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="openAuthModalBtn">Auth / Role</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="switchModeBtn">Student Demo</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="switchEducatorBtn">Educator Demo</button>
+        <button type="button" class="btn btn-primary btn-sm" id="topLandingBtn">Landing</button>
+        <button type="button" class="menu-toggle-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Drawer">
+    <div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <span class="brand" style="min-height:auto;">AVENZA</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeDrawerBtn">Close</button>
+      </div>
+      <div class="drawer-nav-list">
+        <button type="button" class="drawer-link" data-nav-target="landing"><span>Landing Page</span><span>→</span></button>
+        <button type="button" class="drawer-link" data-nav-target="student" data-student-tab="home"><span>Student: Home</span><span>→</span></button>
+        <button type="button" class="drawer-link" data-nav-target="student" data-student-tab="explore"><span>Student: Explore</span><span>→</span></button>
+        <button type="button" class="drawer-link" data-nav-target="student" data-student-tab="learning"><span>Student: My Learning</span><span>→</span></button>
+        <button type="button" class="drawer-link" data-nav-target="student" data-student-tab="tests"><span>Student: Tests &amp; Quiz</span><span>→</span></button>
+        <button type="button" class="drawer-link" data-nav-target="student" data-student-tab="library"><span>Student: Library</span><span>→</span></button>
+        <button type="button" class="drawer-link" data-nav-target="student" data-student-tab="ai"><span>Student: AI Workspace</span><span>→</span></button>
+        <button type="button" class="drawer-link" data-nav-target="student" data-student-tab="profile"><span>Student: Profile</span><span>→</span></button>
+      </div>
+    </div>
+    <div style="display:grid; gap:0.5rem;">
+      <button type="button" class="btn btn-primary" id="drawerOpenStudentBtn">Open Student Dashboard</button>
+      <button type="button" class="btn btn-navy" id="drawerOpenEducatorBtn">Open Educator Dashboard</button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace Root -->
+  <main id="appRoot">
+    <!-- LANDING VIEW (Phase 2) -->
+    <div id="landingView">
+      <section class="hero-section" id="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <span class="pill">● Unified Student &amp; Institute SaaS Ecosystem</span>
+              <h1 class="hero-title">Everything You Need to Learn, Teach &amp; Grow.</h1>
+              <p class="hero-desc">
+                One powerful education ecosystem for students, teachers and institutions.
+                Combine structured courses, live &amp; recorded classes, mock tests, AI study workflows, and institute operations in one clean platform.
+              </p>
+              <div class="hero-cta-group">
+                <button type="button" class="btn btn-primary" id="heroStartLearningBtn">Start Learning</button>
+                <button type="button" class="btn btn-navy" id="heroStartTeachingBtn">Start Teaching</button>
+              </div>
+              <div class="hero-trust-strip">
+                <span>✓ Mobile-First (320px–1440px+)</span>
+                <span>✓ Student + Educator + ERP Architecture</span>
+                <span>✓ Multi-Tenant Workspace Ready</span>
+              </div>
+            </div>
+
+            <div class="ecosystem-card" aria-label="AVENZA Ecosystem Overview">
+              <div class="ecosystem-top">
+                <div>
+                  <div style="font-weight:700; color:var(--navy); font-size:0.95rem;">AVENZA Ecosystem Blueprint</div>
+                  <div style="font-size:0.78rem; color:var(--muted);">Connected workflows across roles</div>
+                </div>
+                <span class="pill pill-cyan">Demo Preview</span>
+              </div>
+              <div class="ecosystem-nodes">
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">Avenza Student</div>
+                    <div class="eco-node-sub">Courses, batches, PYQs, mock tests, library &amp; AI study tools</div>
+                  </div>
+                  <span class="eco-metric">Learner Hub</span>
+                </div>
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">Avenza Educator</div>
+                    <div class="eco-node-sub">Batches, live classes, tests, attendance, fees &amp; institute profile</div>
+                  </div>
+                  <span class="eco-metric">Teacher &amp; ERP</span>
+                </div>
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">AI &amp; Analytics Layer</div>
+                    <div class="eco-node-sub">Weak-topic insights, study plans, explanations &amp; test generation</div>
+                  </div>
+                  <span class="eco-metric">Gemini Ready</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="student-platform">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">Avenza Student</div>
+            <h2 class="section-title">A complete learning destination built for focus</h2>
+            <p class="section-desc">Move seamlessly from structured classes and PYQs to targeted mock tests, bookmarks, and personalized study tracking.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <span class="pill">Courses &amp; Batches</span>
+              <h3 class="feature-card-title">Live, Recorded &amp; Structured Learning</h3>
+              <p class="feature-card-desc">Join free or paid batches, attend scheduled classes, revisit recordings, and track daily goals.</p>
+              <ul class="check-list">
+                <li>Course discovery &amp; batch enrollment</li>
+                <li>Lecture progress &amp; streak tracking</li>
+                <li>Notes, PDFs, eBooks &amp; PYQ archive</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="pill pill-cyan">Assessments</span>
+              <h3 class="feature-card-title">Mock Tests, PYQs &amp; Timed Quizzes</h3>
+              <p class="feature-card-desc">Practice chapter-wise and topic-wise questions with realistic exam timers and accuracy breakdowns.</p>
+              <ul class="check-list">
+                <li>Question palette &amp; mark-for-review</li>
+                <li>Negative marking &amp; score analytics</li>
+                <li>Subject &amp; topic performance review</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="pill">Personalization</span>
+              <h3 class="feature-card-title">Weak-Subject Detection &amp; Bookmarks</h3>
+              <p class="feature-card-desc">Spot weak areas early, save key questions and notes, and follow structured daily revision plans.</p>
+              <ul class="check-list">
+                <li>Saved bookmarks &amp; learning history</li>
+                <li>Daily study targets &amp; streaks</li>
+                <li>Multi-teacher &amp; institute membership</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="educator-platform">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">Avenza Educator</div>
+            <h2 class="section-title">Run your teaching operations like a modern SaaS</h2>
+            <p class="section-desc">Designed for independent teachers, private tutors, tuition classes, coaching centres, and educational institutes.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <span class="pill">Teaching Operations</span>
+              <h3 class="feature-card-title">Courses, Batches &amp; Content</h3>
+              <p class="feature-card-desc">Organize chapters, lessons, recorded lectures, homework assignments, and batch schedules cleanly.</p>
+              <ul class="check-list">
+                <li>Multi-batch creation &amp; editing</li>
+                <li>Live class scheduling &amp; status</li>
+                <li>Tests, quizzes &amp; result tracking</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="pill pill-cyan">Institute Workflows</span>
+              <h3 class="feature-card-title">Admissions, Enquiries &amp; Attendance</h3>
+              <p class="feature-card-desc">Manage student enquiries, admissions, batch assignments, and daily Present/Absent/Late attendance.</p>
+              <ul class="check-list">
+                <li>Student directory &amp; profiles</li>
+                <li>Enquiry follow-ups &amp; conversions</li>
+                <li>Staff &amp; teacher role assignments</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="pill">Business &amp; Brand</span>
+              <h3 class="feature-card-title">Fees Tracking, Receipts &amp; Branding</h3>
+              <p class="feature-card-desc">Monitor fee collection, pending dues, payment logs, receipts, and your public institute profile.</p>
+              <ul class="check-list">
+                <li>Paid vs. pending fee summaries</li>
+                <li>Demo fee receipt previews</li>
+                <li>Custom institute branding &amp; profile</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="ai-learning">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">Avenza AI Workspace</div>
+            <h2 class="section-title">Structured AI study tools built for clarity</h2>
+            <p class="section-desc">Generate custom practice tests, revision quizzes, study plans, doubt breakdowns, and topic diagnostics in a clean workspace.</p>
+          </div>
+          <div class="grid-4">
+            <div class="card">
+              <div style="font-weight:700; color:var(--navy);">AI Test Generator</div>
+              <p class="feature-card-desc">Configure class, subject, chapter, topic, difficulty, question count, and duration.</p>
+            </div>
+            <div class="card">
+              <div style="font-weight:700; color:var(--navy);">AI Quiz Generator</div>
+              <p class="feature-card-desc">Create fast MCQs, daily challenges, revision sets, and weak-topic practice drills.</p>
+            </div>
+            <div class="card">
+              <div style="font-weight:700; color:var(--navy);">AI Study Assistant</div>
+              <p class="feature-card-desc">Ask step-by-step concept questions with suggested prompts, explanations, and chat history.</p>
+            </div>
+            <div class="card">
+              <div style="font-weight:700; color:var(--navy);">Performance Intelligence</div>
+              <p class="feature-card-desc">Highlight strong vs. weak topics, track trends, and receive targeted study recommendations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="online-coaching">
+        <div class="container">
+          <div class="grid-2" id="offline-institute">
+            <article class="card">
+              <span class="pill">Online Coaching</span>
+              <h2 class="feature-card-title" style="font-size:1.25rem;">Digital Batches, Test Series &amp; Study Material</h2>
+              <p class="feature-card-desc">Launch structured online programs with clear schedules, lecture libraries, practice tests, and student progress tracking without building custom software.</p>
+              <ul class="check-list">
+                <li>Free and paid course catalog support</li>
+                <li>Topic-wise quizzes &amp; full mock tests</li>
+                <li>Centralized notes &amp; PDF resources</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="pill pill-cyan">Offline Institute Management</span>
+              <h2 class="feature-card-title" style="font-size:1.25rem;">Classroom Attendance, Fees &amp; Multi-Batch ERP</h2>
+              <p class="feature-card-desc">Bring classroom coaching centres and tuition classes into one organized workflow for attendance, fee records, admissions, and staff coordination.</p>
+              <ul class="check-list">
+                <li>Batch-wise attendance &amp; percentages</li>
+                <li>Fee collection, due dates &amp; receipts</li>
+                <li>Enquiries, admissions &amp; staff directory</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">Platform Capabilities</div>
+            <h2 class="section-title">Everything organized without visual clutter</h2>
+            <p class="section-desc">Clean cards, responsive tables, mobile navigation, and multi-tenant workspace foundations.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <div style="font-weight:700; color:var(--navy);">Mobile-First Ergonomics</div>
+              <p class="feature-card-desc">Built for small and large screens (320px to 1440px+) with comfortable touch targets and zero horizontal scroll.</p>
+            </div>
+            <div class="card">
+              <div style="font-weight:700; color:var(--navy);">Multi-Tenant Workspaces</div>
+              <p class="feature-card-desc">Separate workspaces for independent teachers and coaching institutes while letting students join multiple programs.</p>
+            </div>
+            <div class="card">
+              <div style="font-weight:700; color:var(--navy);">Interactive Demo State</div>
+              <p class="feature-card-desc">Test flows locally with browser persistence, toast alerts, confirmation dialogs, and one-click demo reset.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">Workflow</div>
+            <h2 class="section-title">How Avenza works in three steps</h2>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <span class="step-badge">1</span>
+              <h3 class="feature-card-title">Choose Your Role &amp; Workspace</h3>
+              <p class="feature-card-desc">Start as a Student exploring courses and tests, or as an Educator/Institute managing batches and operations.</p>
+            </div>
+            <div class="card">
+              <span class="step-badge">2</span>
+              <h3 class="feature-card-title">Learn, Practice &amp; Manage</h3>
+              <p class="feature-card-desc">Attend classes, attempt mock tests, or manage students, attendance, fees, and study materials in one place.</p>
+            </div>
+            <div class="card">
+              <span class="step-badge">3</span>
+              <h3 class="feature-card-title">Track Progress &amp; Scale</h3>
+              <p class="feature-card-desc">Review performance insights, refine weak topics, and grow your learning or teaching ecosystem over time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="security">
+        <div class="container">
+          <div class="card">
+            <div class="section-eyebrow">Security &amp; Privacy Architecture</div>
+            <h2 class="section-title" style="font-size:1.5rem;">Honest demo transparency today, production security by design</h2>
+            <p class="section-desc">
+              Currently running in <strong>DEMO MODE</strong> using sample data and browser storage for interactive previewing. Passwords are never stored in <code>localStorage</code>, and API keys are never exposed in frontend code.
+            </p>
+            <div class="grid-3" style="margin-top:1rem;">
+              <div>
+                <div style="font-weight:700; color:var(--navy); font-size:0.92rem;">Planned Backend Auth &amp; RBAC</div>
+                <p class="feature-card-desc">Server-side sessions, role-based access control, CSRF protection, and rate limiting are planned for backend integration.</p>
+              </div>
+              <div>
+                <div style="font-weight:700; color:var(--navy); font-size:0.92rem;">Tenant &amp; Data Isolation</div>
+                <p class="feature-card-desc">Institute records, student data, and financial logs are designed for strict server-side tenant isolation.</p>
+              </div>
+              <div>
+                <div style="font-weight:700; color:var(--navy); font-size:0.92rem;">Safe AI &amp; Payment Boundaries</div>
+                <p class="feature-card-desc">No live payment processing or fabricated AI claims exist in the current demo build.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">Frequently Asked Questions</div>
+            <h2 class="section-title">Quick answers about AVENZA</h2>
+          </div>
+          <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Who is AVENZA built for?</span>
+                <span class="faq-icon">−</span>
+              </button>
+              <div class="faq-panel">AVENZA is designed for students preparing for school or competitive exams as well as independent teachers, tutors, coaching centres, and educational institutes.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Can I test both Student and Educator features in this version?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">Yes. Student workflows are now interactive in Demo Mode, and Educator dashboards are coming in Phase 4.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Are payments, databases, and Gemini AI live right now?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">Not yet. This build uses honest sample demo state and backend/AI integration placeholders (`main.py` and `ai_engine.py`).</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Does AVENZA work well on mobile phones?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">Yes. Designed mobile-first from 320px up to 1440px+ viewports with bottom navigation and responsive cards.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STUDENT DASHBOARD VIEW (Phase 3) -->
+    <div id="studentView" class="hidden">
+      <div class="student-shell container">
+        <div class="student-topbar">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+            <div>
+              <span class="pill">Avenza Student · Demo Workspace</span>
+              <h1 id="studentWelcomeTitle" style="font-size:1.45rem; font-weight:800; color:var(--navy); margin-top:0.35rem;">
+                Welcome back, Student
+              </h1>
+              <p class="section-desc" id="studentWorkspaceSubtitle" style="margin-top:0.2rem;">
+                Active Workspace: <strong id="studentActiveWorkspaceLabel">All Enrolled Institutes &amp; Educators</strong>
+              </p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+              <select class="select-control" id="studentWorkspaceSelect" style="width:auto; min-width:200px;" aria-label="Select Student Workspace">
+                <option value="all">All Joined Educators &amp; Institutes</option>
+                <option value="Apex Science Academy">Apex Science Academy (Institute)</option>
+                <option value="Prof. R. Deshmukh">Prof. R. Deshmukh (Independent Teacher)</option>
+                <option value="Vidyut Coaching Hub">Vidyut Coaching Hub (Coaching Centre)</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="backToLandingFromStudentBtn">Landing Page</button>
+            </div>
+          </div>
+
+          <div class="student-tab-bar" role="tablist" aria-label="Student Sections">
+            <button type="button" class="tab-pill active" data-s-tab="home">Home</button>
+            <button type="button" class="tab-pill" data-s-tab="explore">Explore</button>
+            <button type="button" class="tab-pill" data-s-tab="learning">My Learning</button>
+            <button type="button" class="tab-pill" data-s-tab="tests">Tests &amp; Quiz</button>
+            <button type="button" class="tab-pill" data-s-tab="library">Library</button>
+            <button type="button" class="tab-pill" data-s-tab="ai">AI Assistant</button>
+            <button type="button" class="tab-pill" data-s-tab="profile">Profile</button>
+          </div>
+        </div>
+
+        <!-- 1. STUDENT HOME -->
+        <div id="sTab-home" class="s-panel">
+          <div class="kpi-grid">
+            <div class="card">
+              <div class="kpi-label">Learning Streak</div>
+              <div class="kpi-value" id="kpiStreak">12 Days</div>
+              <div class="kpi-sub">Daily goal: 90 mins</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Study Hours (Demo)</div>
+              <div class="kpi-value" id="kpiHours">28.5 hrs</div>
+              <div class="kpi-sub">This month in sample log</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Enrolled &amp; Batches</div>
+              <div class="kpi-value" id="kpiBatches">3 Batches</div>
+              <div class="kpi-sub">2 upcoming live classes</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Pending Tests</div>
+              <div class="kpi-value" id="kpiPendingTests">2 Tests</div>
+              <div class="kpi-sub">Avg accuracy: 78%</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:1rem;">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Daily Goals &amp; Performance Analytics</h2>
+                <span class="pill pill-cyan">Demo Analytics</span>
+              </div>
+              <div style="margin-top:0.85rem;">
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem;">
+                  <span>Physics — Kinematics &amp; Laws of Motion</span>
+                  <strong>82%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:82%;"></div></div>
+              </div>
+              <div style="margin-top:0.75rem;">
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem;">
+                  <span>Mathematics — Coordinate Geometry</span>
+                  <strong>74%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:74%;"></div></div>
+              </div>
+              <div style="margin-top:0.75rem;">
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem;">
+                  <span>Organic Chemistry — Weak Area Focus</span>
+                  <strong style="color:var(--danger);">54%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:54%; background:var(--warning);"></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Upcoming Classes &amp; Recent Activity</h2>
+              <div style="margin-top:0.75rem; display:grid; gap:0.65rem;" id="studentHomeActivityList">
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">Live Class: Rotational Dynamics Problem Solving</div>
+                    <div class="eco-node-sub">Today, 5:00 PM · Apex Science Academy</div>
+                  </div>
+                  <span class="pill pill-success">Scheduled</span>
+                </div>
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">Mock Test #04 — Mixed Science &amp; Math</div>
+                    <div class="eco-node-sub">Due in 2 days · 30 Questions</div>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="homeStartMockBtn">Attempt</button>
+                </div>
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">Completed Lecture: Quadratic Equations Part 3</div>
+                    <div class="eco-node-sub">Yesterday · Vidyut Coaching Hub</div>
+                  </div>
+                  <span class="pill">Completed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:1rem;">
+            <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Recommended Courses</h2>
+            <div class="grid-3" style="margin-top:0.75rem;" id="homeRecommendedCourses"></div>
+          </div>
+        </div>
+
+        <!-- 2. STUDENT EXPLORE -->
+        <div id="sTab-explore" class="s-panel hidden">
+          <div class="card">
+            <h2 style="font-size:1.1rem; font-weight:700; color:var(--navy);">Explore Courses, Batches, Teachers &amp; Institutes</h2>
+            <p class="section-desc" style="margin-top:0.2rem;">Search across categories, filter free vs. paid programs, and join batches in Demo Mode.</p>
+            <div class="form-grid" style="margin-top:0.9rem;">
+              <div class="field-group">
+                <label class="field-label" for="exploreSearchInput">Search Courses, Topics, or Institutes</label>
+                <input type="search" id="exploreSearchInput" class="input-control" placeholder="e.g., Physics, Calculus, Mock Series..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="exploreCategorySelect">Category &amp; Pricing Filter</label>
+                <select id="exploreCategorySelect" class="select-control">
+                  <option value="all">All Categories &amp; Pricing</option>
+                  <option value="free">Free Courses Only</option>
+                  <option value="paid">Paid Courses &amp; Batches</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Chemistry">Chemistry</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:1rem;" id="exploreCoursesGrid"></div>
+
+          <div class="grid-2" style="margin-top:1rem;">
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; color:var(--navy);">Recommended Teachers</h3>
+              <div style="margin-top:0.75rem; display:grid; gap:0.65rem;">
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">Prof. R. Deshmukh</div>
+                    <div class="eco-node-sub">Senior Physics Mentor · 9 yrs experience · Batch: Mechanics &amp; Waves</div>
+                  </div>
+                  <span class="pill">4.9 ★</span>
+                </div>
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">Ananya Kulkarni</div>
+                    <div class="eco-node-sub">Mathematics &amp; CET Problem Solver · Live Doubt Clinics</div>
+                  </div>
+                  <span class="pill">4.8 ★</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; color:var(--navy);">Coaching Institutes &amp; Memberships</h3>
+              <div style="margin-top:0.75rem; display:grid; gap:0.65rem;">
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">Apex Science Academy</div>
+                    <div class="eco-node-sub">Online + Classroom Batches · Physics, Chemistry, Maths</div>
+                  </div>
+                  <span class="pill pill-success">Member</span>
+                </div>
+                <div class="eco-node">
+                  <div>
+                    <div class="eco-node-title">Vidyut Coaching Hub</div>
+                    <div class="eco-node-sub">Test Series, PYQ Drills &amp; Weekly Mentorship</div>
+                  </div>
+                  <span class="pill pill-success">Member</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. MY LEARNING -->
+        <div id="sTab-learning" class="s-panel hidden">
+          <div class="card">
+            <h2 style="font-size:1.1rem; font-weight:700; color:var(--navy);">My Learning — Enrolled Batches &amp; Lectures</h2>
+            <p class="section-desc" style="margin-top:0.2rem;">Continue your active lessons, check upcoming live classes, and update lesson completion progress.</p>
+            <div id="myLearningList" style="margin-top:1rem; display:grid; gap:0.85rem;"></div>
+          </div>
+        </div>
+
+        <!-- 4. TESTS & QUIZ ENGINE -->
+        <div id="sTab-tests" class="s-panel hidden">
+          <div class="grid-2">
+            <!-- Mock Test Engine -->
+            <div class="card" id="mockTestSetupCard">
+              <span class="pill">Mock Test Engine</span>
+              <h2 style="font-size:1.1rem; font-weight:700; color:var(--navy); margin-top:0.35rem;">Configure &amp; Start Interactive Mock Test</h2>
+              <p class="feature-card-desc">Includes instructions, subject/topic setup, countdown timer, question palette, mark-for-review, negative marking, and instant score breakdown.</p>
+
+              <div class="form-grid" style="margin-top:0.85rem;">
+                <div class="field-group">
+                  <label class="field-label" for="mockSubjectSelect">Subject</label>
+                  <select id="mockSubjectSelect" class="select-control">
+                    <option value="Mixed STEM">Mixed Science &amp; Math</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Mathematics">Mathematics</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mockTopicSelect">Topic Focus</label>
+                  <select id="mockTopicSelect" class="select-control">
+                    <option value="Core Concepts & PYQs">Core Concepts &amp; PYQs</option>
+                    <option value="Kinematics & Forces">Kinematics &amp; Forces</option>
+                    <option value="Chemical Bonding">Chemical Bonding</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mockDifficultySelect">Difficulty</label>
+                  <select id="mockDifficultySelect" class="select-control">
+                    <option value="Moderate">Moderate</option>
+                    <option value="Foundation">Foundation</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mockDurationSelect">Duration &amp; Marking</label>
+                  <select id="mockDurationSelect" class="select-control">
+                    <option value="10">+4 Correct / -1 Negative (10 Min Demo)</option>
+                    <option value="15">+4 Correct / 0 Negative (15 Min Demo)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="eco-node" style="margin-top:0.85rem;">
+                <div>
+                  <div class="eco-node-title">Test Instructions</div>
+                  <div class="eco-node-sub">Use Previous/Next or the Question Palette to jump across questions. Mark questions for review or clear your selection anytime.</div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary" style="margin-top:0.9rem; width:100%;" id="startMockTestBtn">
+                Start Mock Test
+              </button>
+            </div>
+
+            <!-- Interactive Quiz Engine -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span class="pill pill-cyan">Interactive Quiz Engine</span>
+                <span class="pill" id="quizDailyBadge">Daily Challenge</span>
+              </div>
+              <h2 style="font-size:1.1rem; font-weight:700; color:var(--navy); margin-top:0.35rem;">Quick Topic &amp; Daily Challenge Quiz</h2>
+              <div id="quizRunnerArea" style="margin-top:0.75rem;"></div>
+            </div>
+          </div>
+
+          <!-- Active Mock Test Runner -->
+          <div class="card hidden" id="activeMockRunnerCard" style="margin-top:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
+              <div>
+                <div style="font-weight:800; color:var(--navy); font-size:1.05rem;" id="mockActiveTitle">Mock Test</div>
+                <div style="font-size:0.8rem; color:var(--muted);" id="mockMarkingMeta">Marking: +4 / -1</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.65rem;">
+                <span class="pill pill-warning" id="mockTimerDisplay" style="font-size:0.86rem;">10:00</span>
+                <button type="button" class="btn btn-primary btn-sm" id="submitMockTestBtn">Submit Test</button>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:1rem; align-items:start;">
+              <div>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--primary);" id="mockQuestionCounter">Question 1 of 5</div>
+                <h3 style="font-size:1rem; font-weight:700; color:var(--navy); margin-top:0.35rem;" id="mockQuestionText"></h3>
+                <div id="mockOptionsList" style="margin-top:0.75rem; display:grid; gap:0.55rem;"></div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="mockPrevBtn">Previous</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="mockNextBtn">Next</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="mockMarkReviewBtn">Mark for Review</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="mockClearRespBtn">Clear Response</button>
+                </div>
+              </div>
+
+              <div class="card" style="background:var(--bg);">
+                <div style="font-weight:700; font-size:0.88rem; color:var(--navy);">Question Palette</div>
+                <div style="font-size:0.74rem; color:var(--muted); margin-top:0.15rem;">Blue = Answered · Amber = Marked for Review</div>
+                <div class="palette-grid" id="mockQuestionPalette" style="margin-top:0.65rem;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Test Results & Answer Review -->
+          <div class="card hidden" id="mockResultsCard" style="margin-top:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <span class="pill pill-success">Test Evaluation Complete</span>
+                <h2 style="font-size:1.2rem; font-weight:800; color:var(--navy); margin-top:0.3rem;">Mock Test Results &amp; Review</h2>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="retakeMockBtn">Take Another Mock Test</button>
+            </div>
+            <div id="mockResultsSummary" style="margin-top:0.9rem;"></div>
+          </div>
+        </div>
+
+        <!-- 5. DIGITAL LIBRARY -->
+        <div id="sTab-library" class="s-panel hidden">
+          <div class="card">
+            <h2 style="font-size:1.1rem; font-weight:700; color:var(--navy);">Digital Library — Notes, PDFs, eBooks &amp; PYQs</h2>
+            <p class="section-desc" style="margin-top:0.2rem;">Filter by subject or type, search titles, sort resources, and bookmark study materials.</p>
+
+            <div class="form-grid" style="margin-top:0.85rem;">
+              <div class="field-group">
+                <label class="field-label" for="librarySearchInput">Search Notes, PDFs, eBooks, PYQs</label>
+                <input type="search" id="librarySearchInput" class="input-control" placeholder="Search title or topic..." />
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+                <div class="field-group">
+                  <label class="field-label" for="librarySubjectFilter">Subject</label>
+                  <select id="librarySubjectFilter" class="select-control">
+                    <option value="all">All Subjects</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="General">General / PYQs</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="librarySortSelect">Sort By</label>
+                  <select id="librarySortSelect" class="select-control">
+                    <option value="newest">Newest First</option>
+                    <option value="title">Title (A–Z)</option>
+                    <option value="type">Resource Type</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2" id="libraryItemsGrid" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+
+        <!-- 6. AVENZA AI — STUDENT AI WORKSPACE (Phase 3 UI Shell + Honest Placeholder Boundary) -->
+        <div id="sTab-ai" class="s-panel hidden">
+          <div class="card" style="margin-bottom:1rem; border-left:4px solid var(--cyan);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <strong>AVENZA AI Workspace — Integration Interface Preview</strong>
+              <span class="pill pill-cyan">Placeholder Mode · No Real AI Output Fabricated</span>
+            </div>
+            <p class="feature-card-desc" style="margin-top:0.35rem;">
+              Configured for future Google Gemini integration via <code>ai_engine.py</code>. Forms and chat UI below record your demo requests locally without pretending live AI responses exist.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <!-- AI Test & Quiz Generator -->
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">AI Test &amp; Quiz Generator Setup</h2>
+              <form id="aiGeneratorForm" class="form-grid" style="margin-top:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label" for="aiClassLevel">Class / Academic Level</label>
+                  <input type="text" id="aiClassLevel" class="input-control" value="Class 11 / Entrance Prep" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="aiSubject">Subject</label>
+                  <input type="text" id="aiSubject" class="input-control" value="Physics" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="aiChapter">Chapter</label>
+                  <input type="text" id="aiChapter" class="input-control" value="Laws of Motion" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="aiTopic">Topic</label>
+                  <input type="text" id="aiTopic" class="input-control" value="Friction & Free-Body Diagrams" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="aiMode">Generation Mode</label>
+                  <select id="aiMode" class="select-control">
+                    <option value="ai_generated">AI-Generated Test</option>
+                    <option value="pyq_practice">PYQ-Based Practice</option>
+                    <option value="mixed_test">Mixed Test</option>
+                    <option value="weak_topic">Weak-Topic Practice</option>
+                    <option value="revision_test">Revision Test</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="aiDifficulty">Difficulty &amp; Questions</label>
+                  <select id="aiDifficulty" class="select-control">
+                    <option value="Medium (10 Qs, 20 Min)">Medium (10 Qs, 20 Min)</option>
+                    <option value="Easy (5 Qs, 10 Min)">Easy (5 Qs, 10 Min)</option>
+                    <option value="Hard (15 Qs, 30 Min)">Hard (15 Qs, 30 Min)</option>
+                  </select>
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary">Queue AI Generator Spec (Demo Placeholder)</button>
+                </div>
+              </form>
+              <div id="aiGeneratorPreview" class="eco-node" style="margin-top:0.85rem;">
+                <div>
+                  <div class="eco-node-title">Structured Payload Ready for ai_engine.py</div>
+                  <div class="eco-node-sub" id="aiPayloadSummary">No generation queued yet.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Study Assistant Chat UI -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">AI Study Assistant Chat</h2>
+                <button type="button" class="btn btn-secondary btn-sm" id="clearAiChatBtn">Clear Chat</button>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.65rem;">
+                <button type="button" class="tab-pill ai-suggest-btn" data-prompt="Explain Newton's second law with a clear step-by-step example.">Newton's 2nd Law</button>
+                <button type="button" class="tab-pill ai-suggest-btn" data-prompt="Give a 7-day revision plan for weak topics.">7-Day Revision Plan</button>
+              </div>
+              <div id="aiChatLog" style="margin-top:0.75rem; max-height:230px; overflow-y:auto; display:grid; gap:0.55rem; padding:0.65rem; background:var(--bg); border-radius:var(--radius-sm); border:1px solid var(--border);"></div>
+              <form id="aiChatForm" style="display:flex; gap:0.5rem; margin-top:0.65rem;">
+                <input type="text" id="aiChatInput" class="input-control" placeholder="Ask a concept question or doubt..." required />
+                <button type="submit" class="btn btn-primary">Send</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- AI Performance Intelligence -->
+          <div class="card" style="margin-top:1rem;">
+            <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">AI Performance Intelligence (Demo Diagnostics)</h2>
+            <div class="grid-3" style="margin-top:0.75rem;">
+              <div class="eco-node">
+                <div>
+                  <div class="eco-node-title">Strong Topics</div>
+                  <div class="eco-node-sub">Kinematics (86%), Matrices &amp; Determinants (84%), Stoichiometry (81%)</div>
+                </div>
+                <span class="pill pill-success">Strong</span>
+              </div>
+              <div class="eco-node">
+                <div>
+                  <div class="eco-node-title">Weak Topics</div>
+                  <div class="eco-node-sub">Rotational Equilibrium (52%), Aldehydes &amp; Ketones (49%), Definite Integrals (56%)</div>
+                </div>
+                <span class="pill pill-danger">Needs Focus</span>
+              </div>
+              <div class="eco-node">
+                <div>
+                  <div class="eco-node-title">Study Recommendation</div>
+                  <div class="eco-node-sub">Schedule 45-minute daily concept + PYQ blocks on weak topics before full mock tests.</div>
+                </div>
+                <span class="pill">Plan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. STUDENT PROFILE -->
+        <div id="sTab-profile" class="s-panel hidden">
+          <div class="grid-2">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Student Profile &amp; Target Exam</h2>
+              <form id="studentProfileForm" class="form-grid" style="margin-top:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label" for="profNameInput">Full Name</label>
+                  <input type="text" id="profNameInput" class="input-control" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="profClassInput">Class / Academic Stream</label>
+                  <input type="text" id="profClassInput" class="input-control" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="profExamInput">Target Examination</label>
+                  <input type="text" id="profExamInput" class="input-control" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="profGoalMinsInput">Daily Study Goal (Minutes)</label>
+                  <input type="number" id="profGoalMinsInput" class="input-control" min="15" max="720" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary">Save Profile (Demo LocalStorage)</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Saved Bookmarks &amp; Learning History</h2>
+              <div id="studentBookmarksList" style="margin-top:0.75rem; display:grid; gap:0.5rem;"></div>
+              <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <span style="font-size:0.8rem; color:var(--muted);">Demo data stored locally in browser.</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="resetStudentDemoBtn">Reset Demo Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCATOR & INSTITUTE DASHBOARD VIEW (Phase 4) -->
+    <div id="educatorView" class="hidden">
+      <div class="educator-shell container">
+        <div class="educator-topbar">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+            <div>
+              <span class="pill pill-cyan">Avenza Educator &amp; Institute ERP · Demo Workspace</span>
+              <h1 id="educatorInstituteHeading" style="font-size:1.45rem; font-weight:800; color:var(--navy); margin-top:0.35rem;">
+                Apex Science Academy
+              </h1>
+              <p class="section-desc" id="educatorWorkspaceMeta" style="margin-top:0.2rem;">
+                Tenant Workspace: <strong id="educatorActiveTenantLabel">Apex Science Academy (Institute)</strong> · Demo Mode Only
+              </p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+              <select class="select-control" id="educatorTenantSelect" style="width:auto; min-width:210px;" aria-label="Select Educator Workspace">
+                <option value="inst_apex">Apex Science Academy (Institute)</option>
+                <option value="inst_vidyut">Vidyut Coaching Hub (Coaching Centre)</option>
+                <option value="ind_deshmukh">Prof. R. Deshmukh (Independent Teacher)</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="backToLandingFromEducatorBtn">Landing Page</button>
+            </div>
+          </div>
+
+          <div class="educator-tab-bar" role="tablist" aria-label="Educator Sections">
+            <button type="button" class="tab-pill active" data-e-tab="overview">Overview</button>
+            <button type="button" class="tab-pill" data-e-tab="batches">Batches</button>
+            <button type="button" class="tab-pill" data-e-tab="courses">Courses</button>
+            <button type="button" class="tab-pill" data-e-tab="students">Students</button>
+            <button type="button" class="tab-pill" data-e-tab="live">Live Classes</button>
+            <button type="button" class="tab-pill" data-e-tab="tests">Tests &amp; Quizzes</button>
+            <button type="button" class="tab-pill" data-e-tab="materials">Study Materials</button>
+            <button type="button" class="tab-pill" data-e-tab="attendance">Attendance</button>
+            <button type="button" class="tab-pill" data-e-tab="fees">Fees &amp; Payments</button>
+            <button type="button" class="tab-pill" data-e-tab="enquiries">Enquiries</button>
+            <button type="button" class="tab-pill" data-e-tab="analytics">Analytics</button>
+            <button type="button" class="tab-pill" data-e-tab="staff">Staff</button>
+            <button type="button" class="tab-pill" data-e-tab="settings">Settings</button>
+          </div>
+        </div>
+
+        <!-- 1. OVERVIEW -->
+        <div id="eTab-overview" class="e-panel">
+          <div class="kpi-grid" id="eduOverviewKpis"></div>
+          <div class="grid-2" style="margin-top:1rem;">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Recent Admissions &amp; Performance</h2>
+              <div id="eduRecentAdmissions" style="margin-top:0.75rem; display:grid; gap:0.6rem;"></div>
+            </div>
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Recent Activities &amp; Upcoming Schedule</h2>
+              <div id="eduRecentActivities" style="margin-top:0.75rem; display:grid; gap:0.6rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. BATCHES (Create, Edit, Delete, Schedule, Teacher, Fees, Enrolled, Analytics) -->
+        <div id="eTab-batches" class="e-panel hidden">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);" id="eduBatchFormTitle">Create New Batch (Demo)</h2>
+              <form id="eduBatchForm" class="form-grid" style="margin-top:0.75rem;">
+                <input type="hidden" id="eduEditBatchId" value="" />
+                <div class="field-group">
+                  <label class="field-label" for="eduBatchName">Batch Name</label>
+                  <input type="text" id="eduBatchName" class="input-control" placeholder="e.g., Target CET Morning Batch" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduBatchMode">Batch Type</label>
+                  <select id="eduBatchMode" class="select-control">
+                    <option value="Online Batch">Online Batch</option>
+                    <option value="Offline Batch">Offline Batch</option>
+                    <option value="Hybrid Batch">Hybrid Batch</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduBatchSchedule">Schedule</label>
+                  <input type="text" id="eduBatchSchedule" class="input-control" placeholder="e.g., Mon–Sat · 7:30 AM" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduBatchTeacher">Assigned Teacher</label>
+                  <input type="text" id="eduBatchTeacher" class="input-control" placeholder="e.g., Prof. R. Deshmukh" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduBatchFees">Batch Fees (₹ Demo)</label>
+                  <input type="number" id="eduBatchFees" class="input-control" min="0" value="4500" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduBatchStudentsCount">Enrolled Students</label>
+                  <input type="number" id="eduBatchStudentsCount" class="input-control" min="0" value="28" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <label class="field-label" for="eduBatchDesc">Batch Description</label>
+                  <textarea id="eduBatchDesc" class="textarea-control" placeholder="Syllabus coverage, test frequency, and batch notes..."></textarea>
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary" id="eduSaveBatchBtn">Save Batch</button>
+                  <button type="button" class="btn btn-secondary" id="eduCancelEditBatchBtn">Clear Form</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Active Batches &amp; Analytics</h2>
+              <div id="eduBatchesList" style="margin-top:0.75rem; display:grid; gap:0.75rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. COURSES (Create, Edit, Chapters, Lessons, Lectures, Publish, Pricing) -->
+        <div id="eTab-courses" class="e-panel hidden">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Create / Publish Course</h2>
+              <form id="eduCourseForm" class="form-grid" style="margin-top:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label" for="eduCourseTitle">Course Title</label>
+                  <input type="text" id="eduCourseTitle" class="input-control" placeholder="e.g., Rotational Mechanics Mastery" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduCoursePrice">Pricing (₹ Demo, 0 = Free)</label>
+                  <input type="number" id="eduCoursePrice" class="input-control" min="0" value="1299" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduCourseChapters">Chapters &amp; Lessons Summary</label>
+                  <input type="text" id="eduCourseChapters" class="input-control" placeholder="e.g., 6 Chapters · 24 Lessons + Recorded Lecture Slot" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduCourseStatus">Publish Status</label>
+                  <select id="eduCourseStatus" class="select-control">
+                    <option value="Published">Published</option>
+                    <option value="Draft">Draft</option>
+                  </select>
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary">Add Course</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Course Catalog &amp; Recorded Lecture Placeholders</h2>
+              <div id="eduCoursesList" style="margin-top:0.75rem; display:grid; gap:0.75rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. STUDENTS (Directory, Search, Filters, Admission, Batch, Fee Status) -->
+        <div id="eTab-students" class="e-panel hidden">
+          <div class="card">
+            <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Student Directory</h2>
+            <div class="form-grid" style="margin-top:0.75rem;">
+              <div class="field-group">
+                <label class="field-label" for="eduStudentSearch">Search Student Name or Contact</label>
+                <input type="search" id="eduStudentSearch" class="input-control" placeholder="Search student..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="eduStudentFeeFilter">Fee Status Filter</label>
+                <select id="eduStudentFeeFilter" class="select-control">
+                  <option value="all">All Fee Statuses</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive" style="margin-top:0.85rem;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Batch</th>
+                    <th>Admission</th>
+                    <th>Perf.</th>
+                    <th>Fee Status</th>
+                  </tr>
+                </thead>
+                <tbody id="eduStudentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. LIVE CLASSES (Schedule, Batch, Teacher, Date/Time, Link Placeholder, Status) -->
+        <div id="eTab-live" class="e-panel hidden">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Schedule Live Class (Demo)</h2>
+              <p class="feature-card-desc">Uses a meeting link placeholder; no real-time video streaming engine is claimed.</p>
+              <form id="eduLiveClassForm" class="form-grid" style="margin-top:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label" for="eduLiveTopic">Class Topic</label>
+                  <input type="text" id="eduLiveTopic" class="input-control" placeholder="e.g., Electrostatics Gauss Law Doubt Session" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduLiveBatch">Select Batch</label>
+                  <input type="text" id="eduLiveBatch" class="input-control" value="Morning Foundation Batch" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduLiveTeacher">Teacher</label>
+                  <input type="text" id="eduLiveTeacher" class="input-control" value="Prof. R. Deshmukh" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduLiveSlot">Date &amp; Time</label>
+                  <input type="text" id="eduLiveSlot" class="input-control" value="Tomorrow · 5:30 PM" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary">Schedule Class</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Scheduled &amp; Upcoming Classes</h2>
+              <div id="eduLiveClassesList" style="margin-top:0.75rem; display:grid; gap:0.65rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. TESTS & QUIZZES / ASSIGNMENTS -->
+        <div id="eTab-tests" class="e-panel hidden">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Create Test / Quiz / Homework</h2>
+              <form id="eduAssessmentForm" class="form-grid" style="margin-top:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label" for="eduAssessTitle">Title</label>
+                  <input type="text" id="eduAssessTitle" class="input-control" placeholder="e.g., Chapter 4 Weekly Quiz & Homework" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduAssessType">Format</label>
+                  <select id="eduAssessType" class="select-control">
+                    <option value="Mock Test">Mock Test</option>
+                    <option value="Topic Quiz">Topic Quiz</option>
+                    <option value="Homework Assignment">Homework Assignment</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduAssessBatch">Assign to Batch</label>
+                  <input type="text" id="eduAssessBatch" class="input-control" value="Morning Foundation Batch" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduAssessDuration">Duration / Questions</label>
+                  <input type="text" id="eduAssessDuration" class="input-control" value="30 Mins · 15 Qs" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary">Publish Assessment</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Tests, Quizzes &amp; Submissions</h2>
+              <div id="eduAssessmentsList" style="margin-top:0.75rem; display:grid; gap:0.65rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. STUDY MATERIALS -->
+        <div id="eTab-materials" class="e-panel hidden">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Add Study Material (Demo Metadata)</h2>
+              <form id="eduMaterialForm" class="form-grid" style="margin-top:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label" for="eduMatTitle">Material Title</label>
+                  <input type="text" id="eduMatTitle" class="input-control" placeholder="e.g., Wave Optics Handwritten Notes" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduMatCategory">Subject &amp; Type</label>
+                  <input type="text" id="eduMatCategory" class="input-control" value="Physics · PDF Notes" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <label class="field-label" for="eduMatBatch">Target Batch</label>
+                  <input type="text" id="eduMatBatch" class="input-control" value="All Batches" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary">Add to Library</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Study Materials Library</h2>
+              <div id="eduMaterialsList" style="margin-top:0.75rem; display:grid; gap:0.65rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. ATTENDANCE (Batch, Date, Present / Absent / Late, Attendance %) -->
+        <div id="eTab-attendance" class="e-panel hidden">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+              <div>
+                <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Interactive Attendance Register (Demo)</h2>
+                <p class="feature-card-desc">Mark students Present, Absent, or Late and inspect real-time attendance percentages.</p>
+              </div>
+              <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                <input type="date" id="eduAttendanceDate" class="input-control" style="width:auto;" value="2026-12-13" />
+                <span class="pill pill-success" id="eduAttendanceRateBadge">Attendance: --%</span>
+              </div>
+            </div>
+            <div id="eduAttendanceRows" style="margin-top:0.85rem; display:grid; gap:0.55rem;"></div>
+          </div>
+        </div>
+
+        <!-- 9. FEES & PAYMENTS (Collected, Pending, Paid, Student Records, Payment Entry, Receipt Preview) -->
+        <div id="eTab-fees" class="e-panel hidden">
+          <div class="kpi-grid" id="eduFeeKpis"></div>
+          <div class="grid-2" style="margin-top:1rem; align-items:start;">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Record Demo Fee Payment</h2>
+              <p class="feature-card-desc">Demo ledger only — no real payment gateway or live transaction processing.</p>
+              <form id="eduFeePaymentForm" class="form-grid" style="margin-top:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label" for="eduFeeStudentSelect">Student</label>
+                  <select id="eduFeeStudentSelect" class="select-control"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduFeeAmountInput">Amount (₹ Demo)</label>
+                  <input type="number" id="eduFeeAmountInput" class="input-control" min="100" value="1500" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary">Record Demo Payment &amp; Receipt</button>
+                </div>
+              </form>
+              <div class="receipt-box" id="eduReceiptPreview" style="margin-top:0.85rem;">
+                <strong>Fee Receipt Preview (Demo)</strong>
+                <div class="feature-card-desc" style="margin-top:0.25rem;">Record a payment to generate a sample receipt preview.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Student Fee Ledger</h2>
+              <div id="eduFeeLedgerList" style="margin-top:0.75rem; display:grid; gap:0.6rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. ENQUIRIES & ADMISSIONS -->
+        <div id="eTab-enquiries" class="e-panel hidden">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Log New Enquiry</h2>
+              <form id="eduEnquiryForm" class="form-grid" style="margin-top:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label" for="eduEnqName">Prospective Student</label>
+                  <input type="text" id="eduEnqName" class="input-control" placeholder="e.g., Tanvi Joshi" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduEnqPhone">Contact</label>
+                  <input type="text" id="eduEnqPhone" class="input-control" placeholder="e.g., +91 98230 XXXXX" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <label class="field-label" for="eduEnqInterest">Program / Batch Interest</label>
+                  <input type="text" id="eduEnqInterest" class="input-control" value="Class 12 Physics & CET Batch" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary">Add Enquiry</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Enquiries &amp; Admission Conversion</h2>
+              <div id="eduEnquiriesList" style="margin-top:0.75rem; display:grid; gap:0.65rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. ANALYTICS -->
+        <div id="eTab-analytics" class="e-panel hidden">
+          <div class="card">
+            <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Institute &amp; Batch Analytics (Demo Metrics)</h2>
+            <div class="grid-3" style="margin-top:0.85rem;" id="eduAnalyticsCards"></div>
+          </div>
+        </div>
+
+        <!-- 12. STAFF MANAGEMENT -->
+        <div id="eTab-staff" class="e-panel hidden">
+          <div class="card">
+            <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Staff &amp; Faculty Directory</h2>
+            <div id="eduStaffList" style="margin-top:0.75rem; display:grid; gap:0.65rem;"></div>
+          </div>
+        </div>
+
+        <!-- 13. INSTITUTE SETTINGS & BRANDING -->
+        <div id="eTab-settings" class="e-panel hidden">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Institute Branding &amp; Workspace Settings</h2>
+              <form id="eduSettingsForm" class="form-grid" style="margin-top:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label" for="eduSetName">Institute / Educator Name</label>
+                  <input type="text" id="eduSetName" class="input-control" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduSetTagline">Public Profile Tagline</label>
+                  <input type="text" id="eduSetTagline" class="input-control" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduSetAddress">Address / City</label>
+                  <input type="text" id="eduSetAddress" class="input-control" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="eduSetContact">Contact Info</label>
+                  <input type="text" id="eduSetContact" class="input-control" required />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary">Save Settings (Demo LocalStorage)</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; color:var(--navy);">Public Institute Profile Preview</h2>
+              <div id="eduPublicProfileCard" class="receipt-box" style="margin-top:0.75rem;"></div>
+              <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <span style="font-size:0.8rem; color:var(--muted);">Reset educator &amp; student demo data:</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="resetEducatorDemoBtn">Reset Demo Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation for Student Workspace -->
+  <nav class="student-bottom-nav hidden" id="studentBottomNav" aria-label="Student Quick Navigation">
+    <button type="button" class="bottom-nav-btn active" data-s-tab="home"><span>Home</span></button>
+    <button type="button" class="bottom-nav-btn" data-s-tab="explore"><span>Explore</span></button>
+    <button type="button" class="bottom-nav-btn" data-s-tab="learning"><span>Learning</span></button>
+    <button type="button" class="bottom-nav-btn" data-s-tab="tests"><span>Tests</span></button>
+    <button type="button" class="bottom-nav-btn" data-s-tab="library"><span>Library</span></button>
+    <button type="button" class="bottom-nav-btn" data-s-tab="ai"><span>AI</span></button>
+    <button type="button" class="bottom-nav-btn" data-s-tab="profile"><span>Profile</span></button>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:var(--white); min-height:auto;">AVENZA</div>
+          <p style="margin-top:0.5rem; font-size:0.86rem; color:#CBD5E1; max-width:320px;">
+            Everything You Need to Learn, Teach &amp; Grow. Mobile-first multi-tenant education SaaS foundation.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Product</div>
+          <ul class="footer-links">
+            <li><a href="#student-platform">Avenza Student</a></li>
+            <li><a href="#educator-platform">Avenza Educator</a></li>
+            <li><a href="#ai-learning">AI Workspace</a></li>
+            <li><a href="#features">Features</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Institutes</div>
+          <ul class="footer-links">
+            <li><a href="#online-coaching">Online Coaching</a></li>
+            <li><a href="#offline-institute">Offline Institute ERP</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Trust &amp; Mode</div>
+          <ul class="footer-links">
+            <li><a href="#security">Security &amp; Privacy</a></li>
+            <li><a href="#top" id="footerDemoStatusLink">Demo Mode Status</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© AVENZA · Demo Mode Preview</span>
+        <span>Built with Flask, HTML5, CSS3 &amp; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Phase 5: Demo Auth, Role Selection & Onboarding Modal (No passwords stored in localStorage) -->
+  <div class="modal-backdrop hidden" id="authOnboardingModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+        <div>
+          <span class="pill pill-cyan">Demo Auth Only · Not Real Production Auth</span>
+          <h2 id="authModalTitle" style="font-size:1.15rem; font-weight:800; color:var(--navy); margin-top:0.25rem;">
+            AVENZA Access &amp; Onboarding
+          </h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeAuthModalBtn">Close</button>
+      </div>
+
+      <p class="feature-card-desc" style="margin-top:0.35rem;">
+        Honest demo mode only. Real server-side authentication, sessions, and tenant isolation belong on the backend. Passwords are never saved to <code>localStorage</code>.
+      </p>
+
+      <div style="display:flex; gap:0.4rem; margin-top:0.85rem; flex-wrap:wrap;">
+        <button type="button" class="tab-pill active" id="authModeRoleBtn">Role &amp; Onboarding</button>
+        <button type="button" class="tab-pill" id="authModeLoginBtn">Demo Login</button>
+        <button type="button" class="tab-pill" id="authModeRegisterBtn">Register</button>
+        <button type="button" class="tab-pill" id="authModeForgotBtn">Forgot Password</button>
+      </div>
+
+      <!-- 1. Role Selection & Onboarding -->
+      <div id="authPaneRole" style="margin-top:0.9rem;">
+        <div class="field-label">Choose Your Path</div>
+        <div class="role-choice-grid">
+          <button type="button" class="role-choice-btn selected" id="chooseRoleStudentBtn" data-role="student">
+            <strong style="color:var(--navy); font-size:0.9rem;">STUDENT</strong>
+            <span style="font-size:0.78rem; color:var(--muted);">Courses, mock tests, library &amp; AI study tools</span>
+          </button>
+          <button type="button" class="role-choice-btn" id="chooseRoleEducatorBtn" data-role="educator">
+            <strong style="color:var(--navy); font-size:0.9rem;">TEACHER / EDUCATOR / INSTITUTE</strong>
+            <span style="font-size:0.78rem; color:var(--muted);">Batches, live classes, attendance, fees &amp; branding</span>
+          </button>
+        </div>
+
+        <form id="onboardingDetailsForm" class="form-grid" style="margin-top:0.85rem;">
+          <div class="field-group">
+            <label class="field-label" for="onboardName">Your Name</label>
+            <input type="text" id="onboardName" class="input-control" value="Aarav Deshmukh" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" id="onboardPathTypeLabel" for="onboardPathType">Track / Organization Type</label>
+            <select id="onboardPathType" class="select-control">
+              <option value="Student Track">Student Onboarding</option>
+              <option value="Independent Teacher">Teacher Onboarding</option>
+              <option value="Coaching Centre">Coaching Registration</option>
+              <option value="Educational Institute">Institute Registration</option>
+            </select>
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label class="field-label" id="onboardFocusLabel" for="onboardFocus">Target Exam or Institute / Brand Name</label>
+            <input type="text" id="onboardFocus" class="input-control" value="State CET & Board Prep" required />
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">Enter Demo Workspace</button>
+            <button type="button" class="btn btn-secondary" id="globalResetAllDemoBtn">Reset All Demo Data</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2. Demo Login Form -->
+      <form id="authPaneLogin" class="form-grid hidden" style="margin-top:0.9rem;">
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label class="field-label" for="demoLoginEmail">Demo Email or Handle</label>
+          <input type="text" id="demoLoginEmail" class="input-control" placeholder="demo.user@avenza.local" required />
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label class="field-label" for="demoLoginPasscode">Demo Passcode (Never stored in localStorage)</label>
+          <input type="password" id="demoLoginPasscode" class="input-control" placeholder="••••••••" autocomplete="off" required />
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <button type="submit" class="btn btn-primary">Continue in Demo Mode</button>
+        </div>
+      </form>
+
+      <!-- 3. Demo Registration Form -->
+      <form id="authPaneRegister" class="form-grid hidden" style="margin-top:0.9rem;">
+        <div class="field-group">
+          <label class="field-label" for="demoRegName">Full Name</label>
+          <input type="text" id="demoRegName" class="input-control" placeholder="Full name" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="demoRegRole">Role</label>
+          <select id="demoRegRole" class="select-control">
+            <option value="student">Student</option>
+            <option value="educator">Teacher / Educator / Institute</option>
+          </select>
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label class="field-label" for="demoRegEmail">Email</label>
+          <input type="email" id="demoRegEmail" class="input-control" placeholder="name@example.local" required />
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <button type="submit" class="btn btn-primary">Create Demo Profile</button>
+        </div>
+      </form>
+
+      <!-- 4. Forgot Password Form -->
+      <form id="authPaneForgot" class="form-grid hidden" style="margin-top:0.9rem;">
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label class="field-label" for="demoForgotEmail">Account Email (Demo)</label>
+          <input type="email" id="demoForgotEmail" class="input-control" placeholder="registered@example.local" required />
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <button type="submit" class="btn btn-secondary">Simulate Reset Notice (Demo)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "avenza_phase3_student_demo_v1";
+
+      const DEFAULT_STATE = {
+        view: "landing", // "landing" | "student"
+        studentTab: "home",
+        workspace: "all",
+        profile: {
+          name: "Aarav Deshmukh",
+          classLevel: "Class 11 Science",
+          targetExam: "State CET & Board Prep",
+          dailyGoalMins: 90,
+          streakDays: 12,
+          studyHours: 28.5
+        },
+        courses: [
+          {
+            id: "c1",
+            title: "Physics Foundation & Problem Solving",
+            provider: "Apex Science Academy",
+            category: "Physics",
+            priceType: "free",
+            priceLabel: "Free",
+            enrolled: true,
+            progress: 72,
+            nextLecture: "Laws of Motion — Inclined Plane Cases",
+            upcomingLive: "Today, 5:00 PM"
+          },
+          {
+            id: "c2",
+            title: "Coordinate Geometry & Calculus Batch",
+            provider: "Vidyut Coaching Hub",
+            category: "Mathematics",
+            priceType: "paid",
+            priceLabel: "₹1,499 (Demo)",
+            enrolled: true,
+            progress: 58,
+            nextLecture: "Straight Lines — Angle Between Two Lines",
+            upcomingLive: "Tomorrow, 6:30 PM"
+          },
+          {
+            id: "c3",
+            title: "Chemical Bonding & Periodicity Sprint",
+            provider: "Prof. R. Deshmukh",
+            category: "Chemistry",
+            priceType: "free",
+            priceLabel: "Free",
+            enrolled: true,
+            progress: 40,
+            nextLecture: "VSEPR Theory & Molecular Geometry",
+            upcomingLive: "Wed, 4:30 PM"
+          },
+          {
+            id: "c4",
+            title: "Mock Test & PYQ Mastery Series",
+            provider: "Apex Science Academy",
+            category: "Physics",
+            priceType: "paid",
+            priceLabel: "₹999 (Demo)",
+            enrolled: false,
+            progress: 0,
+            nextLecture: "Full Mock Paper #01 Walkthrough",
+            upcomingLive: "Sat, 10:00 AM"
+          }
+        ],
+        libraryItems: [
+          { id: "l1", title: "Kinematics Formula & Concept Sheet", subject: "Physics", type: "Notes", updated: "2026-12-01" },
+          { id: "l2", title: "Last 5 Years PYQ Compilation — Mechanics", subject: "General", type: "PYQs", updated: "2026-12-04" },
+          { id: "l3", title: "Chemical Bonding & Hybridization Guide", subject: "Chemistry", type: "PDF", updated: "2026-12-06" },
+          { id: "l4", title: "Coordinate Geometry Practice Workbook", subject: "Mathematics", type: "eBook", updated: "2026-12-08" }
+        ],
+        bookmarks: ["Kinematics Formula & Concept Sheet", "Last 5 Years PYQ Compilation — Mechanics"],
+        aiChat: [
+          {
+            sender: "system",
+            text: "Demo Placeholder Mode: AI responses below are static preview messages—not live Gemini output."
+          },
+          {
+            sender: "assistant",
+            text: "Welcome to Avenza AI Study Assistant (Demo Mode). Select a suggested prompt or ask a question to test the chat interface."
+          }
+        ]
+      };
+
+      const MOCK_QUESTIONS = [
+        {
+          id: "q1",
+          subject: "Physics",
+          topic: "Kinematics",
+          question: "A body starts from rest with uniform acceleration 2 m/s². What is its velocity after 4 seconds?",
+          options: ["4 m/s", "6 m/s", "8 m/s", "10 m/s"],
+          correctIndex: 2,
+          explanation: "Using v = u + at with u = 0, a = 2 m/s², and t = 4 s gives v = 8 m/s."
+        },
+        {
+          id: "q2",
+          subject: "Mathematics",
+          topic: "Coordinate Geometry",
+          question: "What is the slope of a line perpendicular to a line with slope 3/4?",
+          options: ["3/4", "-3/4", "4/3", "-4/3"],
+          correctIndex: 3,
+          explanation: "For perpendicular lines, m1 * m2 = -1, so m2 = -4/3."
+        },
+        {
+          id: "q3",
+          subject: "Chemistry",
+          topic: "Chemical Bonding",
+          question: "Which molecular geometry is typically associated with sp³ hybridization with two lone pairs (like H₂O)?",
+          options: ["Linear", "Trigonal Planar", "Bent (V-shape)", "Tetrahedral"],
+          correctIndex: 2,
+          explanation: "Two bonding pairs and two lone pairs on an sp³ center produce a bent geometry."
+        },
+        {
+          id: "q4",
+          subject: "Physics",
+          topic: "Laws of Motion",
+          question: "According to Newton's second law, net force acting on a constant mass is equal to:",
+          options: ["Mass + acceleration", "Mass × acceleration", "Velocity / time", "Momentum × time"],
+          correctIndex: 1,
+          explanation: "F_net = m · a for constant mass."
+        },
+        {
+          id: "q5",
+          subject: "Mathematics",
+          topic: "Algebra",
+          question: "What are the roots of the quadratic equation x² - 5x + 6 = 0?",
+          options: ["1 and 6", "-2 and -3", "2 and 3", "-1 and -6"],
+          correctIndex: 2,
+          explanation: "Factoring gives (x - 2)(x - 3) = 0, so x = 2 or x = 3."
+        }
+      ];
+
+      const QUIZ_ITEMS = [
+        {
+          question: "Daily Quiz: SI unit of force is:",
+          options: ["Joule", "Newton", "Pascal", "Watt"],
+          correctIndex: 1
+        },
+        {
+          question: "Daily Quiz: Derivative of sin(x) with respect to x is:",
+          options: ["-cos(x)", "cos(x)", "-sin(x)", "tan(x)"],
+          correctIndex: 1
+        }
+      ];
+
+      function cloneDefault() {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefault();
+          const parsed = JSON.parse(raw);
+          return {
+            ...cloneDefault(),
+            ...parsed,
+            profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) }
+          };
+        } catch (_err) {
+          return cloneDefault();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // Ignore storage quota issues in restricted browsers
+        }
+      }
+
+      const toastContainer = document.getElementById("toastContainer");
+      function showToast(message) {
+        if (!toastContainer) return;
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = message;
+        toastContainer.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+
+      // View & Navigation Switching
+      const landingView = document.getElementById("landingView");
+      const studentView = document.getElementById("studentView");
+      const studentBottomNav = document.getElementById("studentBottomNav");
+      const landingDesktopNav = document.getElementById("landingDesktopNav");
+      const switchModeBtn = document.getElementById("switchModeBtn");
+
+      function renderViewMode() {
+        const isStudent = state.view === "student";
+        landingView.classList.toggle("hidden", isStudent);
+        studentView.classList.toggle("hidden", !isStudent);
+        studentBottomNav.classList.toggle("hidden", !isStudent);
+        landingDesktopNav.classList.toggle("hidden", isStudent);
+        switchModeBtn.textContent = isStudent ? "Landing View" : "Student Demo";
+        renderStudentAll();
+      }
+
+      function setView(viewName) {
+        state.view = viewName === "student" ? "student" : "landing";
+        saveState();
+        renderViewMode();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function setStudentTab(tabName) {
+        state.studentTab = tabName;
+        saveState();
+        document.querySelectorAll(".s-panel").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== "sTab-" + tabName);
+        });
+        document.querySelectorAll(".tab-pill[data-s-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-s-tab") === tabName);
+        });
+        document.querySelectorAll(".bottom-nav-btn[data-s-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-s-tab") === tabName);
+        });
+      }
+
+      // Drawer
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+      function setDrawerOpen(open) {
+        mobileDrawer.classList.toggle("open", open);
+        drawerBackdrop.classList.toggle("open", open);
+        mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      }
+
+      mobileMenuBtn?.addEventListener("click", () => setDrawerOpen(true));
+      closeDrawerBtn?.addEventListener("click", () => setDrawerOpen(false));
+      drawerBackdrop?.addEventListener("click", () => setDrawerOpen(false));
+
+      document.querySelectorAll("[data-nav-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-nav-target");
+          const sTab = btn.getAttribute("data-student-tab");
+          setDrawerOpen(false);
+          setView(target);
+          if (target === "student" && sTab) {
+            setStudentTab(sTab);
+          }
+        });
+      });
+
+      document.getElementById("drawerOpenStudentBtn")?.addEventListener("click", () => {
+        setDrawerOpen(false);
+        setView("student");
+        setStudentTab("home");
+      });
+
+      document.getElementById("brandLogoBtn")?.addEventListener("click", () => setView("landing"));
+      document.getElementById("topLandingBtn")?.addEventListener("click", () => setView("landing"));
+      switchModeBtn?.addEventListener("click", () => {
+        setView(state.view === "student" ? "landing" : "student");
+        if (state.view === "student") setStudentTab(state.studentTab || "home");
+      });
+
+      document.getElementById("heroStartLearningBtn")?.addEventListener("click", () => {
+        setView("student");
+        setStudentTab("home");
+        showToast("Opened Student Demo Workspace.");
+      });
+
+      document.getElementById("heroStartTeachingBtn")?.addEventListener("click", () => {
+        showToast("Educator Dashboard & Institute ERP are scheduled for Phase 4.");
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".faq-item");
+          if (!item) return;
+          const isOpen = item.classList.toggle("open");
+          trigger.setAttribute("aria-expanded", String(isOpen));
+          const icon = trigger.querySelector(".faq-icon");
+          if (icon) icon.textContent = isOpen ? "−" : "+";
+        });
+      });
+
+      // Student Tab Buttons
+      document.querySelectorAll(".tab-pill[data-s-tab], .bottom-nav-btn[data-s-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-s-tab");
+          setStudentTab(tab);
+        });
+      });
+
+      // Workspace Selector
+      const wsSelect = document.getElementById("studentWorkspaceSelect");
+      const wsLabel = document.getElementById("studentActiveWorkspaceLabel");
+      wsSelect?.addEventListener("change", () => {
+        state.workspace = wsSelect.value;
+        saveState();
+        renderStudentAll();
+        showToast("Switched demo student membership view.");
+      });
+
+      // Render Student Dashboard Sections
+      function getFilteredCourses() {
+        return state.courses.filter((c) => {
+          if (state.workspace !== "all" && c.provider !== state.workspace) return false;
+          return true;
+        });
+      }
+
+      function renderHome() {
+        document.getElementById("studentWelcomeTitle").textContent = `Welcome back, ${state.profile.name}`;
+        wsSelect.value = state.workspace;
+        wsLabel.textContent = state.workspace === "all"
+          ? "All Joined Educators & Institutes"
+          : `${state.workspace} (Demo Membership)`;
+
+        const enrolled = getFilteredCourses().filter((c) => c.enrolled);
+        document.getElementById("kpiStreak").textContent = `${state.profile.streakDays} Days`;
+        document.getElementById("kpiHours").textContent = `${state.profile.studyHours} hrs`;
+        document.getElementById("kpiBatches").textContent = `${enrolled.length} Active`;
+
+        const recWrap = document.getElementById("homeRecommendedCourses");
+        recWrap.innerHTML = state.courses.slice(0, 3).map((c) => `
+          <div class="eco-node">
+            <div>
+              <div class="eco-node-title">${c.title}</div>
+              <div class="eco-node-sub">${c.provider} · ${c.category}</div>
+            </div>
+            <span class="pill ${c.priceType === "free" ? "pill-success" : ""}">${c.priceLabel}</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("homeStartMockBtn")?.addEventListener("click", () => {
+        setStudentTab("tests");
+        document.getElementById("startMockTestBtn")?.click();
+      });
+
+      // Explore
+      const exploreSearch = document.getElementById("exploreSearchInput");
+      const exploreCat = document.getElementById("exploreCategorySelect");
+
+      function renderExplore() {
+        const q = (exploreSearch?.value || "").trim().toLowerCase();
+        const filter = exploreCat?.value || "all";
+        const grid = document.getElementById("exploreCoursesGrid");
+
+        const matches = state.courses.filter((c) => {
+          const textMatch = !q || c.title.toLowerCase().includes(q) || c.provider.toLowerCase().includes(q) || c.category.toLowerCase().includes(q);
+          if (!textMatch) return false;
+          if (filter === "free") return c.priceType === "free";
+          if (filter === "paid") return c.priceType === "paid";
+          if (filter !== "all") return c.category === filter;
+          return true;
+        });
+
+        if (!matches.length) {
+          grid.innerHTML = `<div class="card"><div style="font-weight:700;">No matching courses found</div><p class="feature-card-desc">Try clearing search or changing the category filter.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = matches.map((c) => `
+          <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span class="pill">${c.category}</span>
+              <span class="pill ${c.priceType === "free" ? "pill-success" : "pill-cyan"}">${c.priceLabel}</span>
+            </div>
+            <h3 class="feature-card-title">${c.title}</h3>
+            <p class="feature-card-desc">By ${c.provider} · Upcoming Live: ${c.upcomingLive}</p>
+            <div style="margin-top:0.85rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span style="font-size:0.8rem; color:var(--muted);">${c.enrolled ? `Enrolled (${c.progress}%)` : "Available in Demo"}</span>
+              <button type="button" class="btn ${c.enrolled ? "btn-secondary" : "btn-primary"} btn-sm enroll-toggle-btn" data-cid="${c.id}">
+                ${c.enrolled ? "Go to Learning" : "Enroll (Demo)"}
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll(".enroll-toggle-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.getAttribute("data-cid");
+            const course = state.courses.find((item) => item.id === cid);
+            if (!course) return;
+            if (!course.enrolled) {
+              course.enrolled = true;
+              course.progress = course.progress || 10;
+              saveState();
+              showToast(`Enrolled in "${course.title}" (Demo).`);
+            }
+            renderStudentAll();
+            setStudentTab("learning");
+          });
+        });
+      }
+
+      exploreSearch?.addEventListener("input", renderExplore);
+      exploreCat?.addEventListener("change", renderExplore);
+
+      // My Learning
+      function renderMyLearning() {
+        const list = document.getElementById("myLearningList");
+        const enrolled = getFilteredCourses().filter((c) => c.enrolled);
+        if (!enrolled.length) {
+          list.innerHTML = `<div class="eco-node"><div><div class="eco-node-title">No active batches in this filter</div><div class="eco-node-sub">Explore courses or switch workspace above.</div></div></div>`;
+          return;
+        }
+        list.innerHTML = enrolled.map((c) => `
+          <div class="eco-node" style="flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; width:100%; flex-wrap:wrap;">
+              <div>
+                <div class="eco-node-title">${c.title}</div>
+                <div class="eco-node-sub">${c.provider} · Next Lesson: ${c.nextLecture}</div>
+              </div>
+              <span class="pill pill-cyan">${c.upcomingLive}</span>
+            </div>
+            <div style="width:100%; margin-top:0.5rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted);">
+                <span>Lecture Progress</span>
+                <strong>${c.progress}%</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${c.progress}%;"></div></div>
+            </div>
+            <div style="display:flex; gap:0.5rem; margin-top:0.65rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm advance-lesson-btn" data-cid="${c.id}">
+                Complete Next Lesson (+15%)
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm edu-open-library-btn">
+                Open Notes &amp; PDFs
+              </button>
+            </div>
+          </div>
+        `).join("");
+
+
+        list.querySelectorAll(".edu-open-library-btn").forEach((btn) => {
+          btn.addEventListener("click", () => setStudentTab("library"));
+        });
+
+        list.querySelectorAll(".advance-lesson-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.getAttribute("data-cid");
+            const course = state.courses.find((item) => item.id === cid);
+            if (!course) return;
+            course.progress = Math.min(100, course.progress + 15);
+            state.profile.studyHours = Number((state.profile.studyHours + 0.5).toFixed(1));
+            saveState();
+            renderStudentAll();
+            showToast(`Progress updated to ${course.progress}% for ${course.title}.`);
+          });
+        });
+      }
+
+      // Mock Test Engine
+      let mockSession = null;
+      let mockTimerId = null;
+
+      function formatSeconds(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function renderMockQuestion() {
+        if (!mockSession) return;
+        const q = mockSession.questions[mockSession.currentIdx];
+        const total = mockSession.questions.length;
+        document.getElementById("mockQuestionCounter").textContent = `Question ${mockSession.currentIdx + 1} of ${total} · ${q.subject} (${q.topic})`;
+        document.getElementById("mockQuestionText").textContent = q.question;
+
+        const chosen = mockSession.answers[q.id];
+        const optWrap = document.getElementById("mockOptionsList");
+        optWrap.innerHTML = q.options.map((optText, idx) => `
+          <label class="option-row ${chosen === idx ? "selected" : ""}">
+            <input type="radio" name="mockOpt" value="${idx}" ${chosen === idx ? "checked" : ""} />
+            <span>${optText}</span>
+          </label>
+        `).join("");
+
+        optWrap.querySelectorAll("input[name='mockOpt']").forEach((radio) => {
+          radio.addEventListener("change", () => {
+            mockSession.answers[q.id] = Number(radio.value);
+            renderMockQuestion();
+            renderMockPalette();
+          });
+        });
+
+        renderMockPalette();
+      }
+
+      function renderMockPalette() {
+        if (!mockSession) return;
+        const pal = document.getElementById("mockQuestionPalette");
+        pal.innerHTML = mockSession.questions.map((q, idx) => {
+          const isCurr = idx === mockSession.currentIdx;
+          const isAns = mockSession.answers[q.id] !== undefined;
+          const isRev = Boolean(mockSession.review[q.id]);
+          const cls = [
+            "palette-btn",
+            isCurr ? "current" : "",
+            isRev ? "review" : (isAns ? "answered" : "")
+          ].filter(Boolean).join(" ");
+          return `<button type="button" class="${cls}" data-qidx="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        pal.querySelectorAll(".palette-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            mockSession.currentIdx = Number(b.getAttribute("data-qidx"));
+            renderMockQuestion();
+          });
+        });
+      }
+
+      function submitMockTest() {
+        if (!mockSession) return;
+        if (mockTimerId) {
+          clearInterval(mockTimerId);
+          mockTimerId = null;
+        }
+
+        let correct = 0;
+        let incorrect = 0;
+        let unattempted = 0;
+
+        const reviewRows = mockSession.questions.map((q, idx) => {
+          const chosen = mockSession.answers[q.id];
+          let verdict = "Unattempted";
+          if (chosen === undefined) {
+            unattempted += 1;
+          } else if (chosen === q.correctIndex) {
+            correct += 1;
+            verdict = "Correct";
+          } else {
+            incorrect += 1;
+            verdict = "Incorrect";
+          }
+          return {
+            num: idx + 1,
+            subject: q.subject,
+            topic: q.topic,
+            question: q.question,
+            chosenText: chosen !== undefined ? q.options[chosen] : "—",
+            correctText: q.options[q.correctIndex],
+            verdict,
+            explanation: q.explanation
+          };
+        });
+
+        const negPenalty = mockSession.negativeMarking ? incorrect * 1 : 0;
+        const score = correct * 4 - negPenalty;
+        const maxScore = mockSession.questions.length * 4;
+        const attemptedCount = correct + incorrect;
+        const accuracy = attemptedCount > 0 ? Math.round((correct / attemptedCount) * 100) : 0;
+        const timeTakenSec = Math.max(1, mockSession.totalSeconds - mockSession.remainingSeconds);
+
+        document.getElementById("activeMockRunnerCard").classList.add("hidden");
+        const resCard = document.getElementById("mockResultsCard");
+        resCard.classList.remove("hidden");
+
+        document.getElementById("mockResultsSummary").innerHTML = `
+          <div class="kpi-grid">
+            <div class="card"><div class="kpi-label">Score</div><div class="kpi-value">${score} / ${maxScore}</div><div class="kpi-sub">Time taken: ${formatSeconds(timeTakenSec)}</div></div>
+            <div class="card"><div class="kpi-label">Accuracy</div><div class="kpi-value">${accuracy}%</div><div class="kpi-sub">${correct} Correct · ${incorrect} Wrong</div></div>
+            <div class="card"><div class="kpi-label">Attempted</div><div class="kpi-value">${attemptedCount} / ${mockSession.questions.length}</div><div class="kpi-sub">Unattempted: ${unattempted}</div></div>
+            <div class="card"><div class="kpi-label">Negative Marks</div><div class="kpi-value">-${negPenalty}</div><div class="kpi-sub">${mockSession.negativeMarking ? "-1 per wrong answer" : "No negative marking"}</div></div>
+          </div>
+          <div class="table-responsive" style="margin-top:1rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Subject / Topic</th>
+                  <th>Your Answer</th>
+                  <th>Correct Answer</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${reviewRows.map((r) => `
+                  <tr>
+                    <td>${r.num}</td>
+                    <td><strong>${r.subject}</strong> · ${r.topic}</td>
+                    <td>${r.chosenText}</td>
+                    <td>${r.correctText}</td>
+                    <td><span class="pill ${r.verdict === "Correct" ? "pill-success" : (r.verdict === "Incorrect" ? "pill-danger" : "pill-warning")}">${r.verdict}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        mockSession = null;
+        showToast("Mock test submitted and evaluated.");
+      }
+
+      document.getElementById("startMockTestBtn")?.addEventListener("click", () => {
+        const subj = document.getElementById("mockSubjectSelect").value;
+        const topic = document.getElementById("mockTopicSelect").value;
+        const diff = document.getElementById("mockDifficultySelect").value;
+        const durVal = document.getElementById("mockDurationSelect").value;
+        const neg = durVal === "10";
+        const mins = Number(durVal) || 10;
+
+        mockSession = {
+          questions: MOCK_QUESTIONS,
+          currentIdx: 0,
+          answers: {},
+          review: {},
+          negativeMarking: neg,
+          totalSeconds: mins * 60,
+          remainingSeconds: mins * 60
+        };
+
+        document.getElementById("mockResultsCard").classList.add("hidden");
+        document.getElementById("activeMockRunnerCard").classList.remove("hidden");
+        document.getElementById("mockActiveTitle").textContent = `${subj} — ${topic} (${diff})`;
+        document.getElementById("mockMarkingMeta").textContent = neg ? "Marking: +4 Correct, -1 Wrong" : "Marking: +4 Correct, 0 Wrong";
+        document.getElementById("mockTimerDisplay").textContent = formatSeconds(mockSession.remainingSeconds);
+
+        if (mockTimerId) clearInterval(mockTimerId);
+        mockTimerId = setInterval(() => {
+          if (!mockSession) return;
+          mockSession.remainingSeconds -= 1;
+          document.getElementById("mockTimerDisplay").textContent = formatSeconds(Math.max(0, mockSession.remainingSeconds));
+          if (mockSession.remainingSeconds <= 0) {
+            submitMockTest();
+          }
+        }, 1000);
+
+        renderMockQuestion();
+        showToast("Mock test started.");
+      });
+
+      document.getElementById("mockPrevBtn")?.addEventListener("click", () => {
+        if (!mockSession || mockSession.currentIdx <= 0) return;
+        mockSession.currentIdx -= 1;
+        renderMockQuestion();
+      });
+
+      document.getElementById("mockNextBtn")?.addEventListener("click", () => {
+        if (!mockSession || mockSession.currentIdx >= mockSession.questions.length - 1) return;
+        mockSession.currentIdx += 1;
+        renderMockQuestion();
+      });
+
+      document.getElementById("mockMarkReviewBtn")?.addEventListener("click", () => {
+        if (!mockSession) return;
+        const q = mockSession.questions[mockSession.currentIdx];
+        mockSession.review[q.id] = !mockSession.review[q.id];
+        renderMockPalette();
+        showToast(mockSession.review[q.id] ? "Marked for review." : "Removed review mark.");
+      });
+
+      document.getElementById("mockClearRespBtn")?.addEventListener("click", () => {
+        if (!mockSession) return;
+        const q = mockSession.questions[mockSession.currentIdx];
+        delete mockSession.answers[q.id];
+        renderMockQuestion();
+        showToast("Cleared response for this question.");
+      });
+
+      document.getElementById("submitMockTestBtn")?.addEventListener("click", () => {
+        if (!mockSession) return;
+        if (window.confirm("Submit mock test now and view results?")) {
+          submitMockTest();
+        }
+      });
+
+      document.getElementById("retakeMockBtn")?.addEventListener("click", () => {
+        document.getElementById("mockResultsCard").classList.add("hidden");
+      });
+
+      // Quiz Engine
+      let quizIdx = 0;
+      let quizScore = 0;
+      let quizCompleted = false;
+
+      function renderQuiz() {
+        const wrap = document.getElementById("quizRunnerArea");
+        if (!wrap) return;
+        if (quizCompleted) {
+          wrap.innerHTML = `
+            <div class="eco-node" style="flex-direction:column;">
+              <div class="eco-node-title">Quiz Complete — Score: ${quizScore} / ${QUIZ_ITEMS.length}</div>
+              <div class="eco-node-sub">Great practice! Replay anytime in Demo Mode.</div>
+              <button type="button" class="btn btn-primary btn-sm" style="margin-top:0.65rem;" id="restartQuizBtn">Restart Quiz</button>
+            </div>
+          `;
+          wrap.querySelector("#restartQuizBtn")?.addEventListener("click", () => {
+            quizIdx = 0;
+            quizScore = 0;
+            quizCompleted = false;
+            renderQuiz();
+          });
+          return;
+        }
+
+        const item = QUIZ_ITEMS[quizIdx];
+        wrap.innerHTML = `
+          <div style="font-size:0.78rem; font-weight:700; color:var(--primary);">Question ${quizIdx + 1} of ${QUIZ_ITEMS.length} · Score: ${quizScore}</div>
+          <div style="font-weight:700; color:var(--navy); margin-top:0.35rem; font-size:0.94rem;">${item.question}</div>
+          <div style="margin-top:0.65rem; display:grid; gap:0.45rem;">
+            ${item.options.map((opt, i) => `<button type="button" class="btn btn-secondary btn-sm quiz-ans-btn" data-opt="${i}" style="justify-content:flex-start;">${opt}</button>`).join("")}
+          </div>
+        `;
+
+        wrap.querySelectorAll(".quiz-ans-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            const picked = Number(b.getAttribute("data-opt"));
+            if (picked === item.correctIndex) {
+              quizScore += 1;
+              showToast("Correct answer! +1");
+            } else {
+              showToast(`Not quite. Correct: ${item.options[item.correctIndex]}`);
+            }
+            if (quizIdx + 1 < QUIZ_ITEMS.length) {
+              quizIdx += 1;
+            } else {
+              quizCompleted = true;
+            }
+            renderQuiz();
+          });
+        });
+      }
+
+      // Library
+      const libSearch = document.getElementById("librarySearchInput");
+      const libSubj = document.getElementById("librarySubjectFilter");
+      const libSort = document.getElementById("librarySortSelect");
+
+      function renderLibrary() {
+        const q = (libSearch?.value || "").trim().toLowerCase();
+        const subj = libSubj?.value || "all";
+        const sortBy = libSort?.value || "newest";
+        const grid = document.getElementById("libraryItemsGrid");
+
+        let list = state.libraryItems.filter((item) => {
+          const matchText = !q || item.title.toLowerCase().includes(q) || item.type.toLowerCase().includes(q);
+          const matchSubj = subj === "all" || item.subject === subj;
+          return matchText && matchSubj;
+        });
+
+        if (sortBy === "title") {
+          list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+        } else if (sortBy === "type") {
+          list = [...list].sort((a, b) => a.type.localeCompare(b.type));
+        } else {
+          list = [...list].sort((a, b) => b.updated.localeCompare(a.updated));
+        }
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="card"><div style="font-weight:700;">No resources match your filter</div></div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map((item) => {
+          const saved = state.bookmarks.includes(item.title);
+          return `
+            <div class="eco-node">
+              <div>
+                <span class="pill">${item.type} · ${item.subject}</span>
+                <div class="eco-node-title" style="margin-top:0.35rem;">${item.title}</div>
+                <div class="eco-node-sub">Updated ${item.updated} · Demo Resource</div>
+              </div>
+              <button type="button" class="btn ${saved ? "btn-ghost-active" : "btn-secondary"} btn-sm bookmark-btn" data-title="${item.title}">
+                ${saved ? "Saved" : "Save"}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".bookmark-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const title = btn.getAttribute("data-title");
+            const idx = state.bookmarks.indexOf(title);
+            if (idx >= 0) {
+              state.bookmarks.splice(idx, 1);
+              showToast("Removed from bookmarks.");
+            } else {
+              state.bookmarks.push(title);
+              showToast("Saved to bookmarks.");
+            }
+            saveState();
+            renderLibrary();
+            renderProfile();
+          });
+        });
+      }
+
+      libSearch?.addEventListener("input", renderLibrary);
+      libSubj?.addEventListener("change", renderLibrary);
+      libSort?.addEventListener("change", renderLibrary);
+
+      // AI Workspace UI (Honest Placeholder Mode)
+      document.getElementById("aiGeneratorForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const payload = {
+          class_level: document.getElementById("aiClassLevel").value.trim(),
+          subject: document.getElementById("aiSubject").value.trim(),
+          chapter: document.getElementById("aiChapter").value.trim(),
+          topic: document.getElementById("aiTopic").value.trim(),
+          mode: document.getElementById("aiMode").value,
+          preset: document.getElementById("aiDifficulty").value,
+          is_real_ai: false
+        };
+        document.getElementById("aiPayloadSummary").textContent = JSON.stringify(payload);
+        showToast("Demo AI payload prepared (no live Gemini call in Phase 3).");
+      });
+
+      function renderAiChat() {
+        const log = document.getElementById("aiChatLog");
+        if (!log) return;
+        log.innerHTML = state.aiChat.map((msg) => `
+          <div style="padding:0.55rem 0.7rem; border-radius:8px; background:${msg.sender === "user" ? "rgba(37,99,235,0.1)" : "var(--white)"}; border:1px solid var(--border); font-size:0.84rem;">
+            <strong style="color:var(--navy); text-transform:capitalize;">${msg.sender}:</strong> ${msg.text}
+          </div>
+        `).join("");
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function appendAiDemoExchange(userPrompt) {
+        state.aiChat.push({ sender: "user", text: userPrompt });
+        state.aiChat.push({
+          sender: "assistant",
+          text: "[Demo Placeholder — Not Real AI] Logged your prompt for future Gemini connection via ai_engine.py. No fabricated answer was generated."
+        });
+        saveState();
+        renderAiChat();
+      }
+
+      document.getElementById("aiChatForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("aiChatInput");
+        const val = input.value.trim();
+        if (!val) return;
+        input.value = "";
+        appendAiDemoExchange(val);
+      });
+
+      document.querySelectorAll(".ai-suggest-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prompt = btn.getAttribute("data-prompt");
+          if (prompt) appendAiDemoExchange(prompt);
+        });
+      });
+
+      document.getElementById("clearAiChatBtn")?.addEventListener("click", () => {
+        state.aiChat = [
+          {
+            sender: "system",
+            text: "Demo Placeholder Mode: Chat cleared. No real AI output is fabricated."
+          }
+        ];
+        saveState();
+        renderAiChat();
+        showToast("Cleared demo AI chat log.");
+      });
+
+      // Profile & Reset
+      function renderProfile() {
+        document.getElementById("profNameInput").value = state.profile.name;
+        document.getElementById("profClassInput").value = state.profile.classLevel;
+        document.getElementById("profExamInput").value = state.profile.targetExam;
+        document.getElementById("profGoalMinsInput").value = state.profile.dailyGoalMins;
+
+        const bmWrap = document.getElementById("studentBookmarksList");
+        if (!state.bookmarks.length) {
+          bmWrap.innerHTML = `<p class="feature-card-desc">No saved bookmarks yet. Save resources from the Digital Library.</p>`;
+        } else {
+          bmWrap.innerHTML = state.bookmarks.map((b) => `<div class="eco-node"><div class="eco-node-title">${b}</div><span class="pill">Saved</span></div>`).join("");
+        }
+      }
+
+      document.getElementById("studentProfileForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.profile.name = document.getElementById("profNameInput").value.trim() || state.profile.name;
+        state.profile.classLevel = document.getElementById("profClassInput").value.trim() || state.profile.classLevel;
+        state.profile.targetExam = document.getElementById("profExamInput").value.trim() || state.profile.targetExam;
+        state.profile.dailyGoalMins = Number(document.getElementById("profGoalMinsInput").value) || 90;
+        saveState();
+        renderStudentAll();
+        showToast("Saved student profile to browser demo storage.");
+      });
+
+      document.getElementById("resetStudentDemoBtn")?.addEventListener("click", () => {
+        if (!window.confirm("Reset all Student Demo data back to initial sample values?")) return;
+        state = cloneDefault();
+        state.view = "student";
+        state.studentTab = "home";
+        saveState();
+        renderViewMode();
+        showToast("Demo data reset.");
+      });
+
+      document.getElementById("footerDemoStatusLink")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast("AVENZA Phase 3 active — Student Experience & Demo Mode.");
+      });
+
+      function renderStudentAll() {
+        renderHome();
+        renderExplore();
+        renderMyLearning();
+        renderQuiz();
+        renderLibrary();
+        renderAiChat();
+        renderProfile();
+        setStudentTab(state.studentTab || "home");
+      }
+
+
+      // =========================================================================
+      // PHASE 4: EDUCATOR & MULTI-TENANT INSTITUTE WORKSPACE
+      // =========================================================================
+      const EDU_STORAGE_KEY = "avenza_phase4_educator_demo_v1";
+
+      const DEFAULT_EDU_STATE = {
+        activeTenant: "inst_apex",
+        activeTab: "overview",
+        tenants: {
+          inst_apex: {
+            id: "inst_apex",
+            name: "Apex Science Academy",
+            typeLabel: "Institute",
+            tagline: "Concept-First STEM Coaching & Test Series",
+            address: "Wardha Road, Maharashtra",
+            contact: "admissions@apex-demo.local",
+            monthlyRevenueDemo: 64500,
+            pendingFeesDemo: 13500,
+            batches: [
+              { id: "b1", name: "Morning STEM Foundation", mode: "Hybrid Batch", schedule: "Mon–Sat · 7:30 AM", teacher: "Prof. R. Deshmukh", fees: 4500, studentsCount: 28, desc: "Core Physics, Chemistry & Maths with weekly tests." },
+              { id: "b2", name: "Evening CET Crash Batch", mode: "Online Batch", schedule: "Mon–Fri · 6:00 PM", teacher: "Ananya Kulkarni", fees: 3500, studentsCount: 22, desc: "High-speed MCQ drills & PYQ discussion." }
+            ],
+            courses: [
+              { id: "ec1", title: "Mechanics & Kinematics Complete", price: 1499, chapters: "5 Chapters · 20 Lessons · Lecture Slot #1", status: "Published" },
+              { id: "ec2", title: "Organic Chemistry Reaction Map", price: 0, chapters: "4 Chapters · 12 Lessons · Free Starter", status: "Draft" }
+            ],
+            students: [
+              { id: "s1", name: "Aarav Deshmukh", contact: "aarav.demo@local", batch: "Morning STEM Foundation", admission: "Admitted", perf: "81%", feeStatus: "Paid", feeDue: 0, attendance: "Present" },
+              { id: "s2", name: "Riya Kulkarni", contact: "riya.demo@local", batch: "Morning STEM Foundation", admission: "Admitted", perf: "76%", feeStatus: "Pending", feeDue: 4500, attendance: "Present" },
+              { id: "s3", name: "Siddharth More", contact: "siddharth.demo@local", batch: "Evening CET Crash Batch", admission: "Admitted", perf: "84%", feeStatus: "Pending", feeDue: 3500, attendance: "Late" },
+              { id: "s4", name: "Neha Patil", contact: "neha.demo@local", batch: "Evening CET Crash Batch", admission: "Admitted", perf: "71%", feeStatus: "Paid", feeDue: 0, attendance: "Absent" }
+            ],
+            liveClasses: [
+              { id: "lc1", topic: "Rotational Motion Numericals", batch: "Morning STEM Foundation", teacher: "Prof. R. Deshmukh", slot: "Today · 5:00 PM", linkPlaceholder: "avenza-room-demo-101", status: "Scheduled" }
+            ],
+            assessments: [
+              { id: "as1", title: "Mock Test #04 — Physics & Maths", type: "Mock Test", batch: "Morning STEM Foundation", duration: "45 Mins · 25 Qs", submissions: "24 / 28" },
+              { id: "as2", title: "Kinematics Worksheet #07", type: "Homework Assignment", batch: "Evening CET Crash Batch", duration: "15 Questions", submissions: "19 / 22" }
+            ],
+            materials: [
+              { id: "m1", title: "Laws of Motion Class Notes", category: "Physics · Notes", batch: "Morning STEM Foundation" },
+              { id: "m2", title: "Previous 5Y PYQ Booklet", category: "General · PDF", batch: "All Batches" }
+            ],
+            enquiries: [
+              { id: "en1", name: "Karan Jadhav", phone: "+91 98220 00011", interest: "Morning STEM Foundation", status: "Follow-up" },
+              { id: "en2", name: "Sneha Pawar", phone: "+91 98220 00022", interest: "Evening CET Crash Batch", status: "Converted" }
+            ],
+            staff: [
+              { id: "st1", name: "Prof. R. Deshmukh", role: "Senior Physics Faculty", batches: "Morning STEM Foundation" },
+              { id: "st2", name: "Ananya Kulkarni", role: "Mathematics & CET Mentor", batches: "Evening CET Crash Batch" }
+            ],
+            lastReceipt: null
+          },
+          inst_vidyut: {
+            id: "inst_vidyut",
+            name: "Vidyut Coaching Hub",
+            typeLabel: "Coaching Centre",
+            tagline: "Focused Batches, PYQ Practice & Mentorship",
+            address: "Civil Lines, Vidarbha",
+            contact: "hello@vidyut-demo.local",
+            monthlyRevenueDemo: 38000,
+            pendingFeesDemo: 7000,
+            batches: [
+              { id: "vb1", name: "Algebra & Calculus Track", mode: "Offline Batch", schedule: "Tue–Sun · 8:30 AM", teacher: "Ananya Kulkarni", fees: 3500, studentsCount: 18, desc: "Classroom problem solving & weekly tests." }
+            ],
+            courses: [
+              { id: "vc1", title: "Coordinate Geometry Crash Series", price: 999, chapters: "4 Chapters · 14 Lessons", status: "Published" }
+            ],
+            students: [
+              { id: "vs1", name: "Omkar Shinde", contact: "omkar.demo@local", batch: "Algebra & Calculus Track", admission: "Admitted", perf: "79%", feeStatus: "Pending", feeDue: 3500, attendance: "Present" },
+              { id: "vs2", name: "Pooja Gokhale", contact: "pooja.demo@local", batch: "Algebra & Calculus Track", admission: "Admitted", perf: "85%", feeStatus: "Paid", feeDue: 0, attendance: "Present" }
+            ],
+            liveClasses: [
+              { id: "vlc1", topic: "Straight Lines & Circles Doubt Clinic", batch: "Algebra & Calculus Track", teacher: "Ananya Kulkarni", slot: "Thu · 6:00 PM", linkPlaceholder: "avenza-room-demo-202", status: "Scheduled" }
+            ],
+            assessments: [
+              { id: "vas1", title: "Quadratic & Sequences Quiz", type: "Topic Quiz", batch: "Algebra & Calculus Track", duration: "20 Mins · 10 Qs", submissions: "16 / 18" }
+            ],
+            materials: [
+              { id: "vm1", title: "Calculus Formula Handbook", category: "Mathematics · eBook", batch: "Algebra & Calculus Track" }
+            ],
+            enquiries: [
+              { id: "ven1", name: "Rohan Kale", phone: "+91 98220 00033", interest: "Algebra & Calculus Track", status: "New" }
+            ],
+            staff: [
+              { id: "vst1", name: "Ananya Kulkarni", role: "Lead Educator", batches: "Algebra & Calculus Track" }
+            ],
+            lastReceipt: null
+          },
+          ind_deshmukh: {
+            id: "ind_deshmukh",
+            name: "Prof. R. Deshmukh",
+            typeLabel: "Independent Teacher",
+            tagline: "1-on-1 & Small Group Physics Mentorship",
+            address: "Online & Studio Sessions",
+            contact: "deshmukh.demo@local",
+            monthlyRevenueDemo: 22000,
+            pendingFeesDemo: 2500,
+            batches: [
+              { id: "db1", name: "Small Group Physics Mentorship", mode: "Online Batch", schedule: "Mon/Wed/Fri · 7:00 PM", teacher: "Prof. R. Deshmukh", fees: 2500, studentsCount: 12, desc: "Conceptual clarity & numerical drills." }
+            ],
+            courses: [
+              { id: "dc1", title: "Electrostatics & Current Electricity", price: 799, chapters: "3 Chapters · 10 Lessons", status: "Published" }
+            ],
+            students: [
+              { id: "ds1", name: "Aditi Wankhede", contact: "aditi.demo@local", batch: "Small Group Physics Mentorship", admission: "Admitted", perf: "88%", feeStatus: "Pending", feeDue: 2500, attendance: "Present" }
+            ],
+            liveClasses: [
+              { id: "dlc1", topic: "Capacitors & Kirchhoff Rules", batch: "Small Group Physics Mentorship", teacher: "Prof. R. Deshmukh", slot: "Fri · 7:00 PM", linkPlaceholder: "avenza-room-demo-303", status: "Scheduled" }
+            ],
+            assessments: [
+              { id: "das1", title: "Current Electricity Mini Test", type: "Topic Quiz", batch: "Small Group Physics Mentorship", duration: "15 Mins · 8 Qs", submissions: "11 / 12" }
+            ],
+            materials: [
+              { id: "dm1", title: "Electrostatics Problem Sheet", category: "Physics · Notes", batch: "Small Group Physics Mentorship" }
+            ],
+            enquiries: [
+              { id: "den1", name: "Varun Sawant", phone: "+91 98220 00044", interest: "Small Group Physics Mentorship", status: "Follow-up" }
+            ],
+            staff: [
+              { id: "dst1", name: "Prof. R. Deshmukh", role: "Independent Educator", batches: "Small Group Physics Mentorship" }
+            ],
+            lastReceipt: null
+          }
+        }
+      };
+
+      function loadEduState() {
+        try {
+          const raw = localStorage.getItem(EDU_STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_EDU_STATE));
+          const parsed = JSON.parse(raw);
+          return { ...JSON.parse(JSON.stringify(DEFAULT_EDU_STATE)), ...parsed };
+        } catch (_e) {
+          return JSON.parse(JSON.stringify(DEFAULT_EDU_STATE));
+        }
+      }
+
+      let eduState = loadEduState();
+
+      function saveEduState() {
+        try {
+          localStorage.setItem(EDU_STORAGE_KEY, JSON.stringify(eduState));
+        } catch (_e) {}
+      }
+
+      function currentTenant() {
+        return eduState.tenants[eduState.activeTenant] || eduState.tenants.inst_apex;
+      }
+
+      const educatorView = document.getElementById("educatorView");
+      const switchEducatorBtn = document.getElementById("switchEducatorBtn");
+
+      const baseRenderViewMode = renderViewMode;
+      renderViewMode = function () {
+        const isEdu = state.view === "educator";
+        if (isEdu) {
+          landingView.classList.add("hidden");
+          studentView.classList.add("hidden");
+          studentBottomNav.classList.add("hidden");
+          landingDesktopNav.classList.add("hidden");
+          educatorView.classList.remove("hidden");
+          switchModeBtn.textContent = "Student Demo";
+          switchEducatorBtn.textContent = "Educator Active";
+          renderEducatorAll();
+        } else {
+          educatorView.classList.add("hidden");
+          switchEducatorBtn.textContent = "Educator Demo";
+          baseRenderViewMode();
+        }
+      };
+
+      const baseSetView = setView;
+      setView = function (viewName) {
+        if (viewName === "educator") {
+          state.view = "educator";
+          saveState();
+          renderViewMode();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          baseSetView(viewName);
+        }
+      };
+
+      function setEducatorTab(tabName) {
+        eduState.activeTab = tabName;
+        saveEduState();
+        document.querySelectorAll(".e-panel").forEach((p) => {
+          p.classList.toggle("hidden", p.id !== "eTab-" + tabName);
+        });
+        document.querySelectorAll(".tab-pill[data-e-tab]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-e-tab") === tabName);
+        });
+      }
+
+      document.querySelectorAll(".tab-pill[data-e-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => setEducatorTab(btn.getAttribute("data-e-tab")));
+      });
+
+      switchEducatorBtn?.addEventListener("click", () => {
+        setView("educator");
+        setEducatorTab(eduState.activeTab || "overview");
+      });
+
+      document.getElementById("drawerOpenEducatorBtn")?.addEventListener("click", () => {
+        setDrawerOpen(false);
+        setView("educator");
+        setEducatorTab("overview");
+      });
+
+      document.getElementById("backToLandingFromEducatorBtn")?.addEventListener("click", () => {
+        setView("landing");
+      });
+
+      const heroTeachBtn = document.getElementById("heroStartTeachingBtn");
+      heroTeachBtn?.replaceWith(heroTeachBtn.cloneNode(true));
+      document.getElementById("heroStartTeachingBtn")?.addEventListener("click", () => {
+        setView("educator");
+        setEducatorTab("overview");
+        showToast("Opened Educator & Institute Demo Workspace.");
+      });
+
+      const eduTenantSelect = document.getElementById("educatorTenantSelect");
+      eduTenantSelect?.addEventListener("change", () => {
+        eduState.activeTenant = eduTenantSelect.value;
+        saveEduState();
+        renderEducatorAll();
+        showToast(`Switched tenant workspace to ${currentTenant().name}.`);
+      });
+
+      function renderEduOverview() {
+        const t = currentTenant();
+        eduTenantSelect.value = t.id;
+        document.getElementById("educatorInstituteHeading").textContent = t.name;
+        document.getElementById("educatorActiveTenantLabel").textContent = `${t.name} (${t.typeLabel})`;
+
+        const presentCount = t.students.filter((s) => s.attendance === "Present").length;
+        const attPct = t.students.length ? Math.round((presentCount / t.students.length) * 100) : 0;
+
+        document.getElementById("eduOverviewKpis").innerHTML = `
+          <div class="card"><div class="kpi-label">Total Students</div><div class="kpi-value">${t.students.length}</div><div class="kpi-sub">Active in ${t.batches.length} batches</div></div>
+          <div class="card"><div class="kpi-label">Monthly Revenue (Demo)</div><div class="kpi-value">₹${t.monthlyRevenueDemo.toLocaleString("en-IN")}</div><div class="kpi-sub">Pending fees: ₹${t.pendingFeesDemo.toLocaleString("en-IN")}</div></div>
+          <div class="card"><div class="kpi-label">Courses &amp; Classes</div><div class="kpi-value">${t.courses.length} Courses</div><div class="kpi-sub">${t.liveClasses.length} upcoming live class</div></div>
+          <div class="card"><div class="kpi-label">Today's Attendance</div><div class="kpi-value">${attPct}%</div><div class="kpi-sub">${presentCount} of ${t.students.length} present</div></div>
+        `;
+
+        document.getElementById("eduRecentAdmissions").innerHTML = t.students.slice(0, 3).map((s) => `
+          <div class="eco-node">
+            <div><div class="eco-node-title">${s.name}</div><div class="eco-node-sub">${s.batch} · Perf: ${s.perf}</div></div>
+            <span class="pill ${s.feeStatus === "Paid" ? "pill-success" : "pill-warning"}">${s.feeStatus}</span>
+          </div>
+        `).join("");
+
+        document.getElementById("eduRecentActivities").innerHTML = t.liveClasses.map((lc) => `
+          <div class="eco-node">
+            <div><div class="eco-node-title">${lc.topic}</div><div class="eco-node-sub">${lc.slot} · ${lc.batch}</div></div>
+            <span class="pill pill-cyan">${lc.status}</span>
+          </div>
+        `).join("");
+      }
+
+      function renderEduBatches() {
+        const t = currentTenant();
+        const wrap = document.getElementById("eduBatchesList");
+        if (!t.batches.length) {
+          wrap.innerHTML = `<div class="eco-node"><div><div class="eco-node-title">No batches yet</div><div class="eco-node-sub">Create a batch using the form on the left.</div></div></div>`;
+          return;
+        }
+        wrap.innerHTML = t.batches.map((b) => `
+          <div class="eco-node" style="flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; width:100%; flex-wrap:wrap;">
+              <div>
+                <span class="pill">${b.mode}</span>
+                <div class="eco-node-title" style="margin-top:0.3rem;">${b.name}</div>
+                <div class="eco-node-sub">${b.schedule} · Teacher: ${b.teacher} · Fees: ₹${b.fees} · ${b.studentsCount} Students</div>
+              </div>
+              <span class="eco-metric">Demo Batch</span>
+            </div>
+            <p class="feature-card-desc">${b.desc || "Structured batch program."}</p>
+            <div style="display:flex; gap:0.5rem; margin-top:0.65rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm edu-edit-batch-btn" data-bid="${b.id}">Edit</button>
+              <button type="button" class="btn btn-secondary btn-sm edu-del-batch-btn" data-bid="${b.id}" style="color:var(--danger);">Delete</button>
+            </div>
+          </div>
+        `).join("");
+
+        wrap.querySelectorAll(".edu-edit-batch-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const b = t.batches.find((item) => item.id === btn.getAttribute("data-bid"));
+            if (!b) return;
+            document.getElementById("eduEditBatchId").value = b.id;
+            document.getElementById("eduBatchFormTitle").textContent = "Edit Batch (Demo)";
+            document.getElementById("eduBatchName").value = b.name;
+            document.getElementById("eduBatchMode").value = b.mode;
+            document.getElementById("eduBatchSchedule").value = b.schedule;
+            document.getElementById("eduBatchTeacher").value = b.teacher;
+            document.getElementById("eduBatchFees").value = b.fees;
+            document.getElementById("eduBatchStudentsCount").value = b.studentsCount;
+            document.getElementById("eduBatchDesc").value = b.desc || "";
+            showToast(`Loaded "${b.name}" into editor.`);
+          });
+        });
+
+        wrap.querySelectorAll(".edu-del-batch-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const bid = btn.getAttribute("data-bid");
+            const b = t.batches.find((item) => item.id === bid);
+            if (!b) return;
+            if (!window.confirm(`Delete batch "${b.name}" in demo state?`)) return;
+            t.batches = t.batches.filter((item) => item.id !== bid);
+            saveEduState();
+            renderEducatorAll();
+            showToast(`Deleted batch "${b.name}".`);
+          });
+        });
+      }
+
+      document.getElementById("eduBatchForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = currentTenant();
+        const editId = document.getElementById("eduEditBatchId").value;
+        const payload = {
+          id: editId || ("b_" + Date.now()),
+          name: document.getElementById("eduBatchName").value.trim(),
+          mode: document.getElementById("eduBatchMode").value,
+          schedule: document.getElementById("eduBatchSchedule").value.trim(),
+          teacher: document.getElementById("eduBatchTeacher").value.trim(),
+          fees: Number(document.getElementById("eduBatchFees").value) || 0,
+          studentsCount: Number(document.getElementById("eduBatchStudentsCount").value) || 0,
+          desc: document.getElementById("eduBatchDesc").value.trim()
+        };
+        if (editId) {
+          t.batches = t.batches.map((item) => (item.id === editId ? payload : item));
+          showToast(`Updated batch "${payload.name}".`);
+        } else {
+          t.batches.unshift(payload);
+          showToast(`Created batch "${payload.name}".`);
+        }
+        document.getElementById("eduBatchForm").reset();
+        document.getElementById("eduEditBatchId").value = "";
+        document.getElementById("eduBatchFormTitle").textContent = "Create New Batch (Demo)";
+        saveEduState();
+        renderEducatorAll();
+      });
+
+      document.getElementById("eduCancelEditBatchBtn")?.addEventListener("click", () => {
+        document.getElementById("eduBatchForm").reset();
+        document.getElementById("eduEditBatchId").value = "";
+        document.getElementById("eduBatchFormTitle").textContent = "Create New Batch (Demo)";
+      });
+
+      function renderEduCourses() {
+        const t = currentTenant();
+        document.getElementById("eduCoursesList").innerHTML = t.courses.map((c) => `
+          <div class="eco-node">
+            <div>
+              <span class="pill ${c.status === "Published" ? "pill-success" : "pill-warning"}">${c.status}</span>
+              <div class="eco-node-title" style="margin-top:0.3rem;">${c.title}</div>
+              <div class="eco-node-sub">${c.chapters} · ${c.price > 0 ? `₹${c.price} (Demo)` : "Free"}</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm edu-toggle-course-btn" data-cid="${c.id}">
+              ${c.status === "Published" ? "Unpublish" : "Publish"}
+            </button>
+          </div>
+        `).join("");
+
+        document.querySelectorAll(".edu-toggle-course-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = t.courses.find((item) => item.id === btn.getAttribute("data-cid"));
+            if (!c) return;
+            c.status = c.status === "Published" ? "Draft" : "Published";
+            saveEduState();
+            renderEduCourses();
+            showToast(`Course "${c.title}" set to ${c.status}.`);
+          });
+        });
+      }
+
+      document.getElementById("eduCourseForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = currentTenant();
+        t.courses.unshift({
+          id: "ec_" + Date.now(),
+          title: document.getElementById("eduCourseTitle").value.trim(),
+          price: Number(document.getElementById("eduCoursePrice").value) || 0,
+          chapters: document.getElementById("eduCourseChapters").value.trim(),
+          status: document.getElementById("eduCourseStatus").value
+        });
+        document.getElementById("eduCourseForm").reset();
+        saveEduState();
+        renderEduCourses();
+        showToast("Added course to demo catalog.");
+      });
+
+      const eduStudSearch = document.getElementById("eduStudentSearch");
+      const eduStudFeeFilter = document.getElementById("eduStudentFeeFilter");
+
+      function renderEduStudents() {
+        const t = currentTenant();
+        const q = (eduStudSearch?.value || "").trim().toLowerCase();
+        const feeF = eduStudFeeFilter?.value || "all";
+        const tbody = document.getElementById("eduStudentsTableBody");
+
+        const rows = t.students.filter((s) => {
+          const matchQ = !q || s.name.toLowerCase().includes(q) || s.batch.toLowerCase().includes(q) || s.contact.toLowerCase().includes(q);
+          const matchFee = feeF === "all" || s.feeStatus === feeF;
+          return matchQ && matchFee;
+        });
+
+        tbody.innerHTML = rows.map((s) => `
+          <tr>
+            <td><strong>${s.name}</strong><br /><span style="font-size:0.76rem; color:var(--muted);">${s.contact}</span></td>
+            <td>${s.batch}</td>
+            <td>${s.admission}</td>
+            <td>${s.perf}</td>
+            <td><span class="pill ${s.feeStatus === "Paid" ? "pill-success" : "pill-warning"}">${s.feeStatus}</span></td>
+          </tr>
+        `).join("") || `<tr><td colspan="5">No matching students.</td></tr>`;
+      }
+
+      eduStudSearch?.addEventListener("input", renderEduStudents);
+      eduStudFeeFilter?.addEventListener("change", renderEduStudents);
+
+      function renderEduLiveClasses() {
+        const t = currentTenant();
+        document.getElementById("eduLiveClassesList").innerHTML = t.liveClasses.map((lc) => `
+          <div class="eco-node">
+            <div>
+              <div class="eco-node-title">${lc.topic}</div>
+              <div class="eco-node-sub">${lc.batch} · ${lc.teacher} · ${lc.slot}</div>
+              <div class="eco-node-sub">Meeting Link Placeholder: <code>${lc.linkPlaceholder}</code></div>
+            </div>
+            <span class="pill pill-success">${lc.status}</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("eduLiveClassForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = currentTenant();
+        t.liveClasses.unshift({
+          id: "lc_" + Date.now(),
+          topic: document.getElementById("eduLiveTopic").value.trim(),
+          batch: document.getElementById("eduLiveBatch").value.trim(),
+          teacher: document.getElementById("eduLiveTeacher").value.trim(),
+          slot: document.getElementById("eduLiveSlot").value.trim(),
+          linkPlaceholder: "avenza-demo-room-" + Math.floor(100 + Math.random() * 900),
+          status: "Scheduled"
+        });
+        document.getElementById("eduLiveClassForm").reset();
+        saveEduState();
+        renderEduLiveClasses();
+        showToast("Scheduled live class (demo placeholder link).");
+      });
+
+      function renderEduAssessments() {
+        const t = currentTenant();
+        document.getElementById("eduAssessmentsList").innerHTML = t.assessments.map((a) => `
+          <div class="eco-node">
+            <div>
+              <span class="pill pill-cyan">${a.type}</span>
+              <div class="eco-node-title" style="margin-top:0.3rem;">${a.title}</div>
+              <div class="eco-node-sub">${a.batch} · ${a.duration} · Submissions: ${a.submissions}</div>
+            </div>
+            <span class="pill">Active</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("eduAssessmentForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = currentTenant();
+        t.assessments.unshift({
+          id: "as_" + Date.now(),
+          title: document.getElementById("eduAssessTitle").value.trim(),
+          type: document.getElementById("eduAssessType").value,
+          batch: document.getElementById("eduAssessBatch").value.trim(),
+          duration: document.getElementById("eduAssessDuration").value.trim(),
+          submissions: `0 / ${t.students.length}`
+        });
+        document.getElementById("eduAssessmentForm").reset();
+        saveEduState();
+        renderEduAssessments();
+        showToast("Published test/assignment in demo workspace.");
+      });
+
+      function renderEduMaterials() {
+        const t = currentTenant();
+        document.getElementById("eduMaterialsList").innerHTML = t.materials.map((m) => `
+          <div class="eco-node">
+            <div>
+              <div class="eco-node-title">${m.title}</div>
+              <div class="eco-node-sub">${m.category} · Batch: ${m.batch}</div>
+            </div>
+            <span class="pill">Demo File</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("eduMaterialForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = currentTenant();
+        t.materials.unshift({
+          id: "m_" + Date.now(),
+          title: document.getElementById("eduMatTitle").value.trim(),
+          category: document.getElementById("eduMatCategory").value.trim(),
+          batch: document.getElementById("eduMatBatch").value.trim()
+        });
+        document.getElementById("eduMaterialForm").reset();
+        saveEduState();
+        renderEduMaterials();
+        showToast("Added study material metadata.");
+      });
+
+      function renderEduAttendance() {
+        const t = currentTenant();
+        const presentCount = t.students.filter((s) => s.attendance === "Present").length;
+        const pct = t.students.length ? Math.round((presentCount / t.students.length) * 100) : 0;
+        document.getElementById("eduAttendanceRateBadge").textContent = `Present Rate: ${pct}%`;
+
+        document.getElementById("eduAttendanceRows").innerHTML = t.students.map((s) => `
+          <div class="eco-node" style="align-items:center; flex-wrap:wrap;">
+            <div>
+              <div class="eco-node-title">${s.name}</div>
+              <div class="eco-node-sub">${s.batch} · Current: <strong>${s.attendance}</strong></div>
+            </div>
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+              ${["Present", "Absent", "Late"].map((st) => `
+                <button type="button" class="btn btn-sm ${s.attendance === st ? "btn-primary" : "btn-secondary"} edu-att-btn" data-sid="${s.id}" data-st="${st}">${st}</button>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        document.querySelectorAll(".edu-att-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const s = t.students.find((item) => item.id === btn.getAttribute("data-sid"));
+            if (!s) return;
+            s.attendance = btn.getAttribute("data-st");
+            saveEduState();
+            renderEduAttendance();
+            renderEduOverview();
+            showToast(`Marked ${s.name} as ${s.attendance}.`);
+          });
+        });
+      }
+
+      function renderEduFees() {
+        const t = currentTenant();
+        const totalDue = t.students.reduce((acc, s) => acc + (s.feeDue || 0), 0);
+        document.getElementById("eduFeeKpis").innerHTML = `
+          <div class="card"><div class="kpi-label">Collected (Demo)</div><div class="kpi-value">₹${t.monthlyRevenueDemo.toLocaleString("en-IN")}</div><div class="kpi-sub">Demo ledger total</div></div>
+          <div class="card"><div class="kpi-label">Pending Student Dues</div><div class="kpi-value">₹${totalDue.toLocaleString("en-IN")}</div><div class="kpi-sub">Across ${t.students.filter((s) => s.feeDue > 0).length} students</div></div>
+          <div class="card"><div class="kpi-label">Paid Accounts</div><div class="kpi-value">${t.students.filter((s) => s.feeStatus === "Paid").length} / ${t.students.length}</div><div class="kpi-sub">Cleared demo status</div></div>
+          <div class="card"><div class="kpi-label">Payment Mode</div><div class="kpi-value">Demo Only</div><div class="kpi-sub">No live gateway yet</div></div>
+        `;
+
+        const sel = document.getElementById("eduFeeStudentSelect");
+        sel.innerHTML = t.students.map((s) => `<option value="${s.id}">${s.name} (Due: ₹${s.feeDue})</option>`).join("");
+
+        document.getElementById("eduFeeLedgerList").innerHTML = t.students.map((s) => `
+          <div class="eco-node">
+            <div><div class="eco-node-title">${s.name}</div><div class="eco-node-sub">${s.batch} · Due: ₹${s.feeDue}</div></div>
+            <span class="pill ${s.feeStatus === "Paid" ? "pill-success" : "pill-warning"}">${s.feeStatus}</span>
+          </div>
+        `).join("");
+
+        const recBox = document.getElementById("eduReceiptPreview");
+        if (t.lastReceipt) {
+          recBox.innerHTML = `
+            <strong>DEMO FEE RECEIPT #${t.lastReceipt.id}</strong><br />
+            <span class="feature-card-desc">Institute: ${t.name}<br />Student: ${t.lastReceipt.studentName}<br />Amount (Demo): ₹${t.lastReceipt.amount}<br />Note: Non-real demo receipt only.</span>
+          `;
+        }
+      }
+
+      document.getElementById("eduFeePaymentForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = currentTenant();
+        const sid = document.getElementById("eduFeeStudentSelect").value;
+        const amt = Number(document.getElementById("eduFeeAmountInput").value) || 0;
+        const s = t.students.find((item) => item.id === sid);
+        if (!s || amt <= 0) return;
+
+        s.feeDue = Math.max(0, (s.feeDue || 0) - amt);
+        if (s.feeDue === 0) s.feeStatus = "Paid";
+        t.monthlyRevenueDemo += amt;
+        t.pendingFeesDemo = Math.max(0, (t.pendingFeesDemo || 0) - amt);
+        t.lastReceipt = { id: "DEMO-" + Math.floor(1000 + Math.random() * 9000), studentName: s.name, amount: amt };
+        saveEduState();
+        renderEduFees();
+        renderEduStudents();
+        renderEduOverview();
+        showToast(`Recorded ₹${amt} demo fee entry for ${s.name}.`);
+      });
+
+      function renderEduEnquiries() {
+        const t = currentTenant();
+        document.getElementById("eduEnquiriesList").innerHTML = t.enquiries.map((en) => `
+          <div class="eco-node">
+            <div><div class="eco-node-title">${en.name}</div><div class="eco-node-sub">${en.phone} · ${en.interest}</div></div>
+            <span class="pill ${en.status === "Converted" ? "pill-success" : "pill-cyan"}">${en.status}</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("eduEnquiryForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = currentTenant();
+        t.enquiries.unshift({
+          id: "en_" + Date.now(),
+          name: document.getElementById("eduEnqName").value.trim(),
+          phone: document.getElementById("eduEnqPhone").value.trim(),
+          interest: document.getElementById("eduEnqInterest").value.trim(),
+          status: "New"
+        });
+        document.getElementById("eduEnquiryForm").reset();
+        saveEduState();
+        renderEduEnquiries();
+        showToast("Logged enquiry in demo CRM.");
+      });
+
+      function renderEduAnalytics() {
+        const t = currentTenant();
+        const totalEnrolled = t.batches.reduce((sum, b) => sum + (Number(b.studentsCount) || 0), 0);
+        document.getElementById("eduAnalyticsCards").innerHTML = `
+          <div class="eco-node"><div><div class="eco-node-title">Batch Capacity &amp; Growth</div><div class="eco-node-sub">${totalEnrolled} total batch seats across ${t.batches.length} active batches.</div></div><span class="pill">Growth</span></div>
+          <div class="eco-node"><div><div class="eco-node-title">Fee Collection Ratio</div><div class="eco-node-sub">Demo collected: ₹${t.monthlyRevenueDemo.toLocaleString("en-IN")}</div></div><span class="pill pill-success">Fees</span></div>
+          <div class="eco-node"><div><div class="eco-node-title">Assessment Engagement</div><div class="eco-node-sub">${t.assessments.length} tests/assignments active in demo workspace.</div></div><span class="pill pill-cyan">Tests</span></div>
+        `;
+      }
+
+      function renderEduStaff() {
+        const t = currentTenant();
+        document.getElementById("eduStaffList").innerHTML = t.staff.map((st) => `
+          <div class="eco-node">
+            <div><div class="eco-node-title">${st.name}</div><div class="eco-node-sub">${st.role} · Batches: ${st.batches}</div></div>
+            <span class="pill">Staff</span>
+          </div>
+        `).join("");
+      }
+
+      function renderEduSettings() {
+        const t = currentTenant();
+        document.getElementById("eduSetName").value = t.name;
+        document.getElementById("eduSetTagline").value = t.tagline;
+        document.getElementById("eduSetAddress").value = t.address;
+        document.getElementById("eduSetContact").value = t.contact;
+
+        document.getElementById("eduPublicProfileCard").innerHTML = `
+          <span class="pill">${t.typeLabel}</span>
+          <div style="font-weight:800; color:var(--navy); font-size:1.05rem; margin-top:0.35rem;">${t.name}</div>
+          <div class="feature-card-desc">${t.tagline}</div>
+          <div class="feature-card-desc" style="margin-top:0.4rem;">📍 ${t.address} · ✉️ ${t.contact}</div>
+        `;
+      }
+
+      document.getElementById("eduSettingsForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = currentTenant();
+        t.name = document.getElementById("eduSetName").value.trim() || t.name;
+        t.tagline = document.getElementById("eduSetTagline").value.trim() || t.tagline;
+        t.address = document.getElementById("eduSetAddress").value.trim() || t.address;
+        t.contact = document.getElementById("eduSetContact").value.trim() || t.contact;
+        saveEduState();
+        renderEducatorAll();
+        showToast("Saved institute settings (Demo LocalStorage).");
+      });
+
+      document.getElementById("resetEducatorDemoBtn")?.addEventListener("click", () => {
+        if (!window.confirm("Reset all Educator & Institute demo data to initial sample state?")) return;
+        eduState = JSON.parse(JSON.stringify(DEFAULT_EDU_STATE));
+        saveEduState();
+        renderEducatorAll();
+        showToast("Educator demo data reset.");
+      });
+
+      function renderEducatorAll() {
+        renderEduOverview();
+        renderEduBatches();
+        renderEduCourses();
+        renderEduStudents();
+        renderEduLiveClasses();
+        renderEduAssessments();
+        renderEduMaterials();
+        renderEduAttendance();
+        renderEduFees();
+        renderEduEnquiries();
+        renderEduAnalytics();
+        renderEduStaff();
+        renderEduSettings();
+        setEducatorTab(eduState.activeTab || "overview");
+      }
+
+
+      // =========================================================================
+      // PHASE 5: INTERACTION ENGINE — AUTH/ONBOARDING UI & GLOBAL DEMO RESET
+      // =========================================================================
+      const authModal = document.getElementById("authOnboardingModal");
+      const openAuthModalBtn = document.getElementById("openAuthModalBtn");
+      const closeAuthModalBtn = document.getElementById("closeAuthModalBtn");
+
+      let selectedOnboardingRole = "student";
+
+      function setAuthModalOpen(isOpen) {
+        if (!authModal) return;
+        authModal.classList.toggle("hidden", !isOpen);
+      }
+
+      function switchAuthPane(paneName) {
+        const map = {
+          role: "authPaneRole",
+          login: "authPaneLogin",
+          register: "authPaneRegister",
+          forgot: "authPaneForgot"
+        };
+        Object.entries(map).forEach(([k, id]) => {
+          document.getElementById(id)?.classList.toggle("hidden", k !== paneName);
+        });
+        document.getElementById("authModeRoleBtn")?.classList.toggle("active", paneName === "role");
+        document.getElementById("authModeLoginBtn")?.classList.toggle("active", paneName === "login");
+        document.getElementById("authModeRegisterBtn")?.classList.toggle("active", paneName === "register");
+        document.getElementById("authModeForgotBtn")?.classList.toggle("active", paneName === "forgot");
+      }
+
+      function applyOnboardingRoleUI(role) {
+        selectedOnboardingRole = role === "educator" ? "educator" : "student";
+        document.getElementById("chooseRoleStudentBtn")?.classList.toggle("selected", selectedOnboardingRole === "student");
+        document.getElementById("chooseRoleEducatorBtn")?.classList.toggle("selected", selectedOnboardingRole === "educator");
+
+        const pathSelect = document.getElementById("onboardPathType");
+        const focusInput = document.getElementById("onboardFocus");
+        if (selectedOnboardingRole === "educator") {
+          pathSelect.innerHTML = `
+            <option value="Independent Teacher">Teacher Onboarding</option>
+            <option value="Coaching Centre">Coaching Registration</option>
+            <option value="Educational Institute">Institute Registration</option>
+          `;
+          focusInput.value = currentTenant().name;
+        } else {
+          pathSelect.innerHTML = `<option value="Student Track">Student Onboarding</option>`;
+          focusInput.value = state.profile.targetExam;
+        }
+      }
+
+      openAuthModalBtn?.addEventListener("click", () => {
+        switchAuthPane("role");
+        applyOnboardingRoleUI(state.view === "educator" ? "educator" : "student");
+        setAuthModalOpen(true);
+      });
+
+      closeAuthModalBtn?.addEventListener("click", () => setAuthModalOpen(false));
+      authModal?.addEventListener("click", (e) => {
+        if (e.target === authModal) setAuthModalOpen(false);
+      });
+
+      document.getElementById("authModeRoleBtn")?.addEventListener("click", () => switchAuthPane("role"));
+      document.getElementById("authModeLoginBtn")?.addEventListener("click", () => switchAuthPane("login"));
+      document.getElementById("authModeRegisterBtn")?.addEventListener("click", () => switchAuthPane("register"));
+      document.getElementById("authModeForgotBtn")?.addEventListener("click", () => switchAuthPane("forgot"));
+
+      document.getElementById("chooseRoleStudentBtn")?.addEventListener("click", () => applyOnboardingRoleUI("student"));
+      document.getElementById("chooseRoleEducatorBtn")?.addEventListener("click", () => applyOnboardingRoleUI("educator"));
+
+      document.getElementById("onboardingDetailsForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("onboardName").value.trim() || "Demo User";
+        const trackVal = document.getElementById("onboardPathType").value;
+        const focusVal = document.getElementById("onboardFocus").value.trim();
+
+        if (selectedOnboardingRole === "educator") {
+          const t = currentTenant();
+          t.name = focusVal || t.name;
+          t.typeLabel = trackVal;
+          saveEduState();
+          setAuthModalOpen(false);
+          setView("educator");
+          setEducatorTab("overview");
+          showToast(`Demo onboarding complete for ${t.name} (${trackVal}).`);
+        } else {
+          state.profile.name = nameVal;
+          if (focusVal) state.profile.targetExam = focusVal;
+          saveState();
+          setAuthModalOpen(false);
+          setView("student");
+          setStudentTab("home");
+          showToast(`Demo onboarding complete for ${nameVal}.`);
+        }
+      });
+
+      document.getElementById("authPaneLogin")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ident = document.getElementById("demoLoginEmail").value.trim();
+        document.getElementById("demoLoginPasscode").value = "";
+        setAuthModalOpen(false);
+        setView("student");
+        setStudentTab("home");
+        showToast(`Demo session started for ${ident} (no password stored).`);
+      });
+
+      document.getElementById("authPaneRegister")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const rName = document.getElementById("demoRegName").value.trim() || "New Demo Member";
+        const rRole = document.getElementById("demoRegRole").value;
+        state.profile.name = rName;
+        saveState();
+        setAuthModalOpen(false);
+        if (rRole === "educator") {
+          setView("educator");
+          setEducatorTab("overview");
+        } else {
+          setView("student");
+          setStudentTab("home");
+        }
+        showToast(`Created local demo profile for ${rName}.`);
+      });
+
+      document.getElementById("authPaneForgot")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fEmail = document.getElementById("demoForgotEmail").value.trim();
+        setAuthModalOpen(false);
+        showToast(`Demo mode note: Password recovery for ${fEmail} requires backend email service.`);
+      });
+
+      document.getElementById("globalResetAllDemoBtn")?.addEventListener("click", () => {
+        if (!window.confirm("Reset ALL AVENZA demo data (Student & Educator) to defaults?")) return;
+        state = cloneDefault();
+        eduState = JSON.parse(JSON.stringify(DEFAULT_EDU_STATE));
+        saveState();
+        saveEduState();
+        setAuthModalOpen(false);
+        renderViewMode();
+        showToast("All demo data reset cleanly.");
+      });
+
+
+      // =========================================================================
+      // PHASE 6: FLASK FOUNDATION SYNC (NON-BLOCKING DEMO MODE CHECK)
+      // =========================================================================
+      (async function syncWithFlaskBackend() {
+        try {
+          const resp = await fetch("/api/v1/meta/demo-config", { cache: "no-store" });
+          if (!resp.ok) return;
+          const meta = await resp.json();
+          if (meta && meta.demo_mode === true) {
+            const badge = document.getElementById("demoModeBadge");
+            if (badge) badge.textContent = "DEMO MODE · FLASK CONNECTED";
+          }
+        } catch (_err) {
+          // Static/offline preview mode: keep local demo behavior intact
+        }
+      })();
+
+      renderViewMode();
+    })();
+  </script>
+</body>
+</html>
